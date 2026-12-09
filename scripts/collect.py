@@ -9,14 +9,16 @@ the list changes while it is paged (spike 09.12.2026, plan/belege/2026-12-09-lau
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import os
+import random
 import sys
 import time
 import urllib.error
 import urllib.parse
 import urllib.request
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any, Callable
 
@@ -24,6 +26,9 @@ ROOT = Path(__file__).resolve().parents[1]
 PRO_BASE = "https://pro-api.coingecko.com/api/v3/onchain"
 DEMO_BASE = "https://api.coingecko.com/api/v3/onchain"
 SAMPLE_PER_LAUNCHPAD = 5
+FOLLOW_SAMPLE = 1000  # pools per launchpad and day that are followed forward
+FOLLOW_DAYS = 30
+MULTI_CHUNK = 30
 
 Get = Callable[[str, dict[str, Any]], Any]
 
@@ -96,7 +101,7 @@ def cohort(counter: Counter, network: str, dex: str, days: int, window_h: int, s
     alive_ids &= all_ids  # count only pools of this cohort, so the rate never exceeds 100 %
     rate = round(len(alive_ids) / len(all_ids) * 100, 1) if all_ids else None
     return {"days": days, "created_hours_ago": [lo, lo + window_h], "pools": len(all_ids), "alive": len(alive_ids),
-            "alive_pct": rate, "_alive_rows": alive_rows}
+            "alive_pct": rate, "_alive_rows": alive_rows, "_all_ids": sorted(all_ids)}
 
 
 def pool_address(row: dict[str, Any]) -> str | None:
@@ -118,8 +123,78 @@ def rpc_exists(rpc_url: str, address: str) -> bool | None:
     return out["result"].get("value") is not None
 
 
-def collect(config: dict[str, Any], get: Get, rpc: Callable[[str], bool | None] | None, now: datetime) -> dict[str, Any]:
+def pool_id_address(pid: str) -> str:
+    return pid.split("_", 1)[1] if "_" in pid else pid
+
+
+class Follow:
+    """Cohorts followed forward: on day 1 a fixed sample of pool addresses is stored, then rechecked once a day.
+
+    Older cohorts cannot be counted from the list, because CoinGecko stops listing dead pools (data 09.12.2026). A pool
+    the multi endpoint no longer returns is counted as "not listed", which the page shows next to "not alive".
+    """
+
+    def __init__(self, folder: Path, counter: Counter, network: str, alive: dict[str, Any], now: datetime):
+        self.folder, self.counter, self.network, self.alive, self.now = folder, counter, network, alive, now
+        self.folder.mkdir(parents=True, exist_ok=True)
+
+    def start(self, dex: str, ids: list[str], hours_ago: list[int]) -> None:
+        created = (self.now - timedelta(hours=hours_ago[0])).strftime("%Y-%m-%d")
+        path = self.folder / f"{created}-{dex}.json"
+        if path.exists() or not ids:
+            return
+        seed = int(hashlib.sha256(f"{created}:{dex}".encode()).hexdigest()[:12], 16)
+        sample = sorted(random.Random(seed).sample(ids, min(FOLLOW_SAMPLE, len(ids))))
+        path.write_text(json.dumps({
+            "dex": dex, "created_day": created, "created_hours_ago_at_start": hours_ago,
+            "cohort_size_at_start": len(ids), "sample_seed": seed,
+            "addresses": [pool_id_address(p) for p in sample], "checks": {},
+        }, indent=1) + "\n")
+
+    def _alive(self, attrs: dict[str, Any]) -> bool:
+        try:
+            reserve = float(attrs.get("reserve_in_usd") or 0)
+            volume = float((attrs.get("volume_usd") or {}).get("h24") or 0)
+        except (TypeError, ValueError):
+            return False
+        return reserve >= self.alive["reserve_in_usd_min"] and volume >= self.alive["h24_volume_usd_min"]
+
+    def check_all(self) -> list[dict[str, Any]]:
+        today = self.now.strftime("%Y-%m-%d")
+        out = []
+        for path in sorted(self.folder.glob("*.json")):
+            cohort = json.loads(path.read_text())
+            age = (self.now.date() - datetime.strptime(cohort["created_day"], "%Y-%m-%d").date()).days
+            if age > FOLLOW_DAYS or today in cohort["checks"]:
+                out.append({"file": path.name, "age_days": age, **cohort["checks"].get(today, {})})
+                continue
+            listed = alive = 0
+            try:
+                addrs = cohort["addresses"]
+                for i in range(0, len(addrs), MULTI_CHUNK):
+                    if self.counter.calls >= self.counter.max_calls:
+                        raise Budget(f"call budget {self.counter.max_calls} reached")
+                    chunk = addrs[i:i + MULTI_CHUNK]
+                    data = (self.counter.get(f"/networks/{self.network}/pools/multi/{','.join(chunk)}", {}) or {}).get("data") or []
+                    self.counter.calls += 1
+                    for row in data:
+                        listed += 1
+                        alive += self._alive(row.get("attributes") or {})
+            except (RuntimeError, Budget) as exc:
+                out.append({"file": path.name, "age_days": age, "error": str(exc)})
+                continue
+            check = {"age_days": age, "sample": len(cohort["addresses"]), "listed": listed, "alive": alive,
+                     "alive_pct": round(alive / len(cohort["addresses"]) * 100, 1) if cohort["addresses"] else None}
+            cohort["checks"][today] = check
+            path.write_text(json.dumps(cohort, indent=1) + "\n")
+            out.append({"file": path.name, "dex": cohort["dex"], "created_day": cohort["created_day"], **check})
+        return out
+
+
+def collect(config: dict[str, Any], get: Get, rpc: Callable[[str], bool | None] | None, now: datetime,
+            follow_dir: Path | None = None) -> dict[str, Any]:
     counter = Counter(get, int(config.get("max_calls_per_run", 20000)))
+    follow = Follow(follow_dir, counter, config["network"], config["alive"], now) if follow_dir else None
     t0 = time.time()
     launchpads: list[dict[str, Any]] = []
     for dex in config["launchpads"]:
@@ -130,6 +205,9 @@ def collect(config: dict[str, Any], get: Get, rpc: Callable[[str], bool | None] 
                 c = cohort(counter, config["network"], dex, days, int(config["cohort_window_hours"]),
                            int(config.get("step_hours", 4)), config["alive"])
                 sample_rows += c.pop("_alive_rows")
+                ids = c.pop("_all_ids")
+                if days == 1 and follow is not None:
+                    follow.start(dex, ids, c["created_hours_ago"])
                 entry["cohorts"].append(c)
             except (RuntimeError, Budget) as exc:
                 entry["cohorts"].append({"days": days, "pools": None, "alive": None, "alive_pct": None, "error": str(exc)})
@@ -139,8 +217,10 @@ def collect(config: dict[str, Any], get: Get, rpc: Callable[[str], bool | None] 
             entry["onchain_sample"] = {"checked": len([v for v in checks.values() if v is not None]),
                                        "exist": len([v for v in checks.values() if v]), "addresses": checks}
         launchpads.append(entry)
+    followed = follow.check_all() if follow is not None else []
     return {
         "schema": 1,
+        "followed": followed,
         "read_at": now.strftime("%Y-%m-%dT%H:%M:%SZ"),
         "source": "CoinGecko API, /onchain/pools/megafilter",
         "network": config["network"],
@@ -156,8 +236,9 @@ def main() -> int:
     config = json.loads((ROOT / "config.json").read_text())
     rpc_url = os.environ.get("SOLANA_RPC_URL", "").strip()
     now = datetime.now(timezone.utc)
-    result = collect(config, coingecko_get, (lambda a: rpc_exists(rpc_url, a)) if rpc_url else None, now)
     data = ROOT / "data"
+    result = collect(config, coingecko_get, (lambda a: rpc_exists(rpc_url, a)) if rpc_url else None, now,
+                     follow_dir=data / "cohorts")
     data.mkdir(exist_ok=True)
     text = json.dumps(result, indent=1, ensure_ascii=False) + "\n"
     (data / f"{now:%Y-%m-%d}.json").write_text(text)

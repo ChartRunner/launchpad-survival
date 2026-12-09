@@ -64,3 +64,31 @@ class Collect(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class FollowTest(unittest.TestCase):
+    def test_start_and_check(self):
+        import tempfile
+        from datetime import timedelta
+
+        def get(path, params):
+            if path.startswith("/networks/solana/pools/multi/"):
+                addrs = path.rsplit("/", 1)[1].split(",")
+                # every second pool listed, every fourth alive
+                return {"data": [{"attributes": {"reserve_in_usd": "5000" if i % 4 == 0 else "10",
+                                                 "volume_usd": {"h24": "3"}}} for i, a in enumerate(addrs) if i % 2 == 0]}
+            return {"data": []}
+
+        with tempfile.TemporaryDirectory() as tmp:
+            counter = collect.Counter(get, 1000)
+            f = collect.Follow(Path(tmp), counter, "solana", CONFIG["alive"], NOW)
+            f.start("pump-fun", [f"solana_P{i}" for i in range(60)], [24, 48])
+            f.start("pump-fun", [f"solana_X{i}" for i in range(60)], [24, 48])  # same day: kept, not replaced
+            out = f.check_all()
+            self.assertEqual(len(out), 1)
+            self.assertEqual((out[0]["sample"], out[0]["listed"], out[0]["alive"], out[0]["age_days"]), (60, 30, 16, 1))
+            self.assertEqual(counter.calls, 2)
+            again = collect.Follow(Path(tmp), counter, "solana", CONFIG["alive"], NOW).check_all()
+            self.assertEqual(counter.calls, 2)  # one check per day
+            later = collect.Follow(Path(tmp), counter, "solana", CONFIG["alive"], NOW + timedelta(days=1)).check_all()
+            self.assertEqual(later[0]["age_days"], 2)
