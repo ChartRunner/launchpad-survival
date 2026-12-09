@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Launchpad Survival · Solana</title>
+<style>
+  :root { --bg:#0b0d12; --card:#141821; --line:#232938; --text:#e8ebf2; --muted:#8a93a6; --accent:#7cf0b5; --warn:#f0c46b; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif; }
+  main { max-width:880px; margin:0 auto; padding:32px 20px 48px; }
+  h1 { font-size:28px; margin:0 0 4px; }
+  h2 { font-size:18px; margin:28px 0 6px; }
+  .sub { color:var(--muted); margin:0 0 14px; }
+  .share { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px 18px; margin-bottom:8px; font-size:17px; }
+  .share b { color:var(--accent); }
+  table { width:100%; border-collapse:collapse; background:var(--card); border:1px solid var(--line); border-radius:12px; overflow:hidden; }
+  th, td { padding:12px 14px; text-align:right; border-bottom:1px solid var(--line); }
+  th:first-child, td:first-child { text-align:left; }
+  th { color:var(--muted); font-weight:500; font-size:13px; }
+  tr:last-child td { border-bottom:0; }
+  .rate { font-size:20px; font-weight:600; }
+  .n { display:block; color:var(--muted); font-size:12px; }
+  .bar { height:4px; background:var(--line); border-radius:2px; margin-top:6px; }
+  .bar i { display:block; height:4px; background:var(--accent); border-radius:2px; }
+  .meta { color:var(--muted); font-size:13px; margin-top:24px; }
+  .meta p { margin:4px 0; }
+  .err { color:var(--warn); }
+  a { color:var(--accent); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Launchpad Survival · Solana</h1>
+  <p class="sub">Of the pools that launch on each Solana launchpad, how many still have liquidity and trading a day, a week, a month later?</p>
+  <div class="share" id="share">Loading…</div>
+
+  <h2>Pools from yesterday that still live</h2>
+  <table>
+    <thead><tr><th>Launchpad</th><th>Alive after 1 day</th><th>On-chain sample</th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+
+  <h2>Followed cohorts</h2>
+  <p class="sub">On its first day, up to 1,000 pools of each launchpad's cohort are stored and checked again every day. This is the honest survival curve, because older pools drop out of the listings.</p>
+  <table>
+    <thead><tr><th>Launchpad · launched</th><th>Age</th><th>Alive</th><th>Still listed</th></tr></thead>
+    <tbody id="follow"></tbody>
+  </table>
+
+  <h2>How many pools CoinGecko still lists</h2>
+  <p class="sub">Pools listed today per launchpad, from one 24-hour window that many days ago. Not a survival rate: dead pools leave the list.</p>
+  <table>
+    <thead><tr><th>Launchpad</th><th>1 day ago</th><th>7 days ago</th><th>30 days ago</th></tr></thead>
+    <tbody id="listed"></tbody>
+  </table>
+
+  <div class="meta" id="meta"></div>
+</main>
+<script>
+const NAMES = { "pump-fun": "pump.fun", "pumpswap": "PumpSwap", "raydium-launchlab": "Raydium LaunchLab", "meteora-dbc": "Meteora DBC" };
+const fmt = n => n == null ? "–" : n.toLocaleString("en-US");
+const pct = (a, b) => (a == null || !b) ? null : a / b * 100;
+const name = dex => NAMES[dex] || dex;
+function rate(alive, total, err) {
+  const r = pct(alive, total);
+  if (r == null) return `<td title="${String(err || "not read").replace(/"/g, "")}">–<span class="n">not read</span></td>`;
+  return `<td><span class="rate">${r.toFixed(1)} %</span><span class="n">${fmt(alive)} of ${fmt(total)}</span><div class="bar"><i style="width:${Math.min(100, r)}%"></i></div></td>`;
+}
+fetch("data/latest.json", { cache: "no-store" }).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(d => {
+  const byDays = (lp, n) => lp.cohorts.find(c => c.days === n) || {};
+  document.getElementById("rows").innerHTML = d.launchpads.map(lp => {
+    const c = byDays(lp, 1), s = lp.onchain_sample;
+    return `<tr><td>${name(lp.dex)}</td>${rate(c.alive, c.pools, c.error)}<td>${s ? `${s.exist} of ${s.checked} found` : "–"}</td></tr>`;
+  }).join("");
+  document.getElementById("listed").innerHTML = d.launchpads.map(lp =>
+    `<tr><td>${name(lp.dex)}</td>${[1, 7, 30].map(n => `<td>${fmt(byDays(lp, n).pools)}</td>`).join("")}</tr>`).join("");
+  const fol = (d.followed || []).filter(f => f.sample);
+  document.getElementById("follow").innerHTML = fol.length
+    ? fol.sort((a, b) => b.created_day.localeCompare(a.created_day) || a.dex.localeCompare(b.dex)).map(f =>
+        `<tr><td>${name(f.dex)} · ${f.created_day}</td><td>${f.age_days} d</td>${rate(f.alive, f.sample)}<td>${fmt(f.listed)} of ${fmt(f.sample)}</td></tr>`).join("")
+    : `<tr><td colspan="4">–</td></tr>`;
+  const pf = d.launchpads.find(lp => lp.dex === "pump-fun");
+  const c1 = pf ? byDays(pf, 1) : {};
+  const r1 = pct(c1.alive, c1.pools);
+  document.getElementById("share").innerHTML = r1 != null
+    ? `Of ${fmt(c1.pools)} pump.fun pools from yesterday, <b>${fmt(c1.alive)} (${r1.toFixed(1)} %)</b> still have liquidity and trading today.`
+    : "No 1-day count could be read today.";
+  const rule = d.alive_rule || {};
+  document.getElementById("meta").innerHTML = `
+    <p>Read ${d.read_at.replace("T", " ").replace("Z", " UTC")} · ${fmt(d.calls)} API calls · source: ${d.source} and /onchain/networks/solana/pools/multi.</p>
+    <p>Cohort = pools created in one ${d.cohort_window_hours}-hour window. Alive = liquidity ≥ $${fmt(rule.reserve_in_usd_min)} and 24 h volume ≥ $${fmt(rule.h24_volume_usd_min)}. Counted: pools CoinGecko lists for the launchpad, not every token created there. A dash means the count could not be read, never zero.</p>
+    <p>On-chain sample: up to five alive pools per launchpad, checked to exist on Solana with getAccountInfo.</p>
+    <p>Data by <a href="https://www.coingecko.com/en/api" rel="noopener">CoinGecko API</a>.</p>`;
+}).catch(e => {
+  document.getElementById("share").innerHTML = `<span class="err">No data could be loaded (${e.message}). Nothing is shown rather than a guess.</span>`;
+  document.getElementById("meta").innerHTML = `<p>Data by <a href="https://www.coingecko.com/en/api">CoinGecko API</a>.</p>`;
+});
+</script>
+</body>
+</html>
