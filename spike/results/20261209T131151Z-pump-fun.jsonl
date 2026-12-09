@@ -1,0 +1,4 @@
+dex ids page 1: ['raydium', 'orca', 'raydium-clmm', 'fluxbeam', 'meteora', 'dexlab', 'daos-fun', 'pumpswap', 'virtuals-solana', 'boop-fun', 'saros-amm', 'meteora-dbc', 'byreal', 'pancakeswap-v3-solana', 'meteora-damm-v2', 'raydium-launchlab', 'pump-fun', 'saros-dlmm', 'wavebreak', 'heaven', 'token-mill', 'defituna', 'moonit', 'humidifi', 'zora', 'bags-fm', 'moonshot', 'clanker-solana', 'printr-v2', 'manifest', 'metadao', 'zerofi', 'easya-kickstart', 'stonkfun', 'letsbonk-fun', 'hadron', 'memefun', 'jup-lend-amm', 'deepswap', 'meteora-dlmm-pro']
+{"dex": "pump-fun", "alive_filter": false, "pools": 4810, "pages": 241, "end": "empty page 242"}
+{"dex": "pump-fun", "alive_filter": true, "pools": 200, "pages": 10, "end": "empty page 11"}
+{"calls": 254, "seconds": 51.8}
