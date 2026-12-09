@@ -1,0 +1,18 @@
+{
+ "path": "/onchain/simple/networks/solana/token_price/11111111111111111111111111111112",
+ "params": {
+  "include_total_reserve_in_usd": "true"
+ },
+ "status": 200,
+ "read_at_unix": 1796829564,
+ "body": {
+  "data": {
+   "id": "b5bb4374-5621-4909-aa91-a4c420060136",
+   "type": "simple_token_price",
+   "attributes": {
+    "token_prices": {},
+    "total_reserve_in_usd": {}
+   }
+  }
+ }
+}
