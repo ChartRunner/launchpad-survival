@@ -43,6 +43,11 @@ def main() -> None:
     addrs = ",".join([SOL, USDC, JUP, BONK])
     save("simple_token_price", f"/onchain/simple/networks/solana/token_price/{addrs}",
          {"include_total_reserve_in_usd": "true"})
+    save("simple_token_price_all_flags", f"/onchain/simple/networks/solana/token_price/{addrs}",
+         {"include_total_reserve_in_usd": "true", "include_inactive_source": "true", "include_24hr_vol": "true",
+          "include_market_cap": "true", "include_24hr_price_change": "true"})
+    # Freshness fallback: top pool of a token and its last trades.
+    save("token_pools_bonk", f"/onchain/networks/solana/tokens/{BONK}/pools", {"page": "1"})
     # Unknown token (a random valid-looking mint): shows how a missing price looks.
     save("simple_token_price_unknown", "/onchain/simple/networks/solana/token_price/11111111111111111111111111111112",
          {"include_total_reserve_in_usd": "true"})
