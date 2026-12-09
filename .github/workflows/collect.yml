@@ -1,12 +1,14 @@
 name: collect
 # Daily count per launchpad and cohort. Also runs when the collector or its config changes, so a method change is
-# measured at once. Commits data/ back to the branch it ran on. Reads only; the key is the repo secret.
+# measured at once (on main only). Commits data/ back to main. Reads only; the key is the repo secret.
 on:
   schedule:
     - cron: "20 6 * * *"
   workflow_dispatch:
   push:
-    paths: ["scripts/collect.py", "config.json", ".github/workflows/collect.yml"]
+    # Only main: a run costs up to ~3,000 CoinGecko calls, so feature branches do not collect.
+    branches: [main]
+    paths: ["scripts/collect.py", "config.json"]
 permissions:
   contents: write
 concurrency: { group: collect, cancel-in-progress: false }
