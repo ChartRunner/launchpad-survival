@@ -3,8 +3,6 @@
  "followed": [
   {
    "file": "2026-12-08-meteora-dbc.json",
-   "dex": "meteora-dbc",
-   "created_day": "2026-12-08",
    "age_days": 1,
    "sample": 1000,
    "listed": 1000,
@@ -13,8 +11,6 @@
   },
   {
    "file": "2026-12-08-pump-fun.json",
-   "dex": "pump-fun",
-   "created_day": "2026-12-08",
    "age_days": 1,
    "sample": 1000,
    "listed": 1000,
@@ -23,8 +19,6 @@
   },
   {
    "file": "2026-12-08-pumpswap.json",
-   "dex": "pumpswap",
-   "created_day": "2026-12-08",
    "age_days": 1,
    "sample": 1000,
    "listed": 1000,
@@ -33,8 +27,6 @@
   },
   {
    "file": "2026-12-08-raydium-launchlab.json",
-   "dex": "raydium-launchlab",
-   "created_day": "2026-12-08",
    "age_days": 1,
    "sample": 512,
    "listed": 512,
@@ -42,7 +34,7 @@
    "alive_pct": 27.1
   }
  ],
- "read_at": "2026-12-09T13:36:18Z",
+ "read_at": "2026-12-09T13:54:49Z",
  "source": "CoinGecko API, /onchain/pools/megafilter",
  "network": "solana",
  "alive_rule": {
@@ -50,8 +42,8 @@
   "h24_volume_usd_min": 1
  },
  "cohort_window_hours": 24,
- "calls": 3047,
- "seconds": 739.7,
+ "calls": 2918,
+ "seconds": 742.7,
  "launchpads": [
   {
    "dex": "pump-fun",
@@ -62,9 +54,9 @@
       24,
       48
      ],
-     "pools": 38091,
-     "alive": 2995,
-     "alive_pct": 7.9
+     "pools": 37808,
+     "alive": 3189,
+     "alive_pct": 8.4
     },
     {
      "days": 7,
@@ -72,9 +64,9 @@
       168,
       192
      ],
-     "pools": 4898,
-     "alive": 202,
-     "alive_pct": 4.1
+     "pools": 4907,
+     "alive": 204,
+     "alive_pct": 4.2
     },
     {
      "days": 30,
@@ -82,20 +74,20 @@
       720,
       744
      ],
-     "pools": 199,
+     "pools": 202,
      "alive": 37,
-     "alive_pct": 18.6
+     "alive_pct": 18.3
     }
    ],
    "onchain_sample": {
     "checked": 5,
     "exist": 5,
     "addresses": {
-     "FHNzfCm4i97idWLcb2zamdCXGragmYY7a1qg3StV5wCb": true,
-     "DdNbuUXViH4YQLiSVQTX4gSL52DMvVz1mx55Ns1viC9T": true,
-     "EC2C7bPrRitS9ZYzYTga8GPf31KNSjfm5pLismHNeGn2": true,
-     "CHSJtLpvPdfMBuneKA7fwhDQG1vyUGZGh5v8mQLydFSL": true,
-     "Ac8k2ZEJK54BU3ftgd5AsL9eFjozrVnDgRPwCZbprNtx": true
+     "9Ek92tqUBYZNYV6TGCqy2Cc8nbcTixnykWhLeuy3MDUU": true,
+     "2jQDNRyB8MGwB2BDNkqKkLd9sb3dJUXBinQqj2BYid8S": true,
+     "3fXp31iPLTWHJiWVofc3kaSmXcePfpV2Ra8dM3bxtUwC": true,
+     "AJ1Vz8w9akBL4m3YVvLUx4aSwbG1C9rH2TCU29J5zEWi": true,
+     "23x3noeaQ4hbUaUBaqujziRQ87b3K6zuausHba1v4z2Y": true
     }
    }
   },
@@ -108,8 +100,8 @@
       24,
       48
      ],
-     "pools": 3088,
-     "alive": 251,
+     "pools": 3083,
+     "alive": 249,
      "alive_pct": 8.1
     },
     {
@@ -118,9 +110,9 @@
       168,
       192
      ],
-     "pools": 830,
-     "alive": 93,
-     "alive_pct": 11.2
+     "pools": 832,
+     "alive": 95,
+     "alive_pct": 11.4
     },
     {
      "days": 30,
@@ -128,20 +120,20 @@
       720,
       744
      ],
-     "pools": 82,
+     "pools": 81,
      "alive": 29,
-     "alive_pct": 35.4
+     "alive_pct": 35.8
     }
    ],
    "onchain_sample": {
     "checked": 5,
     "exist": 5,
     "addresses": {
-     "8Dme1foWSHj4D1uo5EvYrk4rfeqBQzYu3icM5QRSLEmF": true,
-     "JAzJNsMjQQnXprLrbXhCX5MdjjwxpeHqm56VsJNU4MW6": true,
-     "3gKjVGodbCTqo2zvUu5NTgMzZV2K8PRoHUXRTQqYfNJi": true,
-     "FYMahmibLissZf8NiARRmMQi4CTDpCDDBP2FYKBFqNWX": true,
-     "45Fuetd8CVgb9Q3BvHotsWTgPc8wxsBnmkj9k69DQxhA": true
+     "BYEdLiTXmcwe5CpGjbak2HrAGh8UchyGy3S4ifzahbPk": true,
+     "Gwva1d5iLKKSTaoLXg9VSbUbfuKbTMUMJHELNaitCdd2": true,
+     "4t8FVpBnnif7wDTGaWKTH3G9dRuZfqizVmvFyUsuPwnV": true,
+     "8E2HDxZBac8kddFHpEvxPVVYv4FjFywmKY1DTSdzUJb3": true,
+     "BSmJgNvHtGv2rv2ifJHBL9yLH3EMr865uBJAKRYA5Djg": true
     }
    }
   },
@@ -154,9 +146,9 @@
       24,
       48
      ],
-     "pools": 512,
-     "alive": 139,
-     "alive_pct": 27.1
+     "pools": 519,
+     "alive": 135,
+     "alive_pct": 26.0
     },
     {
      "days": 7,
@@ -164,7 +156,7 @@
       168,
       192
      ],
-     "pools": 57,
+     "pools": 56,
      "alive": 1,
      "alive_pct": 1.8
     },
@@ -183,11 +175,11 @@
     "checked": 5,
     "exist": 5,
     "addresses": {
-     "9jiQsBFPefgTwJbBZ3UiCaKg1yzUT9t7oJg2g9v32J9z": true,
-     "4nZ2gNaWhRM5YATUzGt2Dz29BfecVwD24PMqNt8WBkqK": true,
-     "AqJLvUkKATjf1dXxeVxrw8EBHcjkuJYUrBXLCNhMxSUs": true,
-     "3k3pJBiE5nhWXrYrZefVNBG285bvCFHiFqbZqeeXq6DT": true,
-     "ATAjG1usJWkBc5tNjuiMVbmCBdgMxm8vVceYhujKpncd": true
+     "Cg8ZZUqURAT2WZxnCVPGTNiBEQVDCYoyxdq7WVkawb3f": true,
+     "6YmSxUnyEP3akRNRaub2oGceqpde3DcAXrafNNP5qe1R": true,
+     "BeKECop1iCmRM9hVfAdxFsdMTB1D5UvDcVmSGTsLy5xG": true,
+     "2QEjUeiCiYDni1uHkh5db6YKMPZsceLyxUjtQu9ai41L": true,
+     "Exbi83ixq8zk2KSgeSH7qxrRD5ifpWzJDr8dhNxEa3k5": true
     }
    }
   },
@@ -200,9 +192,9 @@
       24,
       48
      ],
-     "pools": 1970,
-     "alive": 29,
-     "alive_pct": 1.5
+     "pools": 1974,
+     "alive": 28,
+     "alive_pct": 1.4
     },
     {
      "days": 7,
@@ -229,11 +221,11 @@
     "checked": 5,
     "exist": 5,
     "addresses": {
-     "BhL43sNTYHzqxLkSFrVZMM5udHt7ShmUb56yqa21uQhV": true,
-     "3vcEek1Rjg5u2w4E7ZUnmTsx7K3nSJLAFPkeQBw1Fz4f": true,
+     "HFywKMnRtCUKjacyA4yurHSzmmQpntYdyVGAtTiKNz6T": true,
+     "5cPg7M4qvaFrwGATydYhmevn26rNVhJJT4M3Fzjm521Q": true,
+     "2uiKJX1V1EVR4WzpZU8ooqDxnG5Ha27mkjkDEksZxt1X": true,
      "GTCJ6h6NPKYKQ7DqyCr4wXSKpCuFH45Pg4QiuAqXChne": true,
-     "7iByyCRZUXGSLvrXJPDisSjXEcn39B3BtMgfttK8hpuE": true,
-     "7ZFzVBSLqxE54BzSwbCrAvrvP3hsG2d24bXco1wCdR2m": true
+     "8d6T3n3YenknBoFi7Za3RLTTNKyCWfB18qmWEKPP4YN8": true
     }
    }
   }
