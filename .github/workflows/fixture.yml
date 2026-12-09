@@ -1,0 +1,25 @@
+name: fixture
+# Records real CoinGecko answers as test fixtures on a push to fixture/**, and commits them back. Reads only.
+on:
+  push:
+    branches: ["fixture/**"]
+    paths: ["spike/price_fixture.py", ".github/workflows/fixture.yml"]
+permissions:
+  contents: write
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: record
+        env:
+          COINGECKO_API_KEY: ${{ secrets.COINGECKO_API_KEY }}
+        run: python3 spike/price_fixture.py
+      - name: commit
+        run: |
+          git config user.name "fixture-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add spike/fixtures
+          git commit -m "fixture: CoinGecko answers $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push
