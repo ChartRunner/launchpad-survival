@@ -75,7 +75,11 @@ fetch("data/latest.json", { cache: "no-store" }).then(r => { if (!r.ok) throw ne
   }).join("");
   document.getElementById("listed").innerHTML = d.launchpads.map(lp =>
     `<tr><td>${name(lp.dex)}</td>${[1, 7, 30].map(n => `<td>${fmt(byDays(lp, n).pools)}</td>`).join("")}</tr>`).join("");
-  const fol = (d.followed || []).filter(f => f.sample);
+  // dex and created_day also from the file name YYYY-MM-DD-<dex>.json, so an older data file still renders.
+  const fol = (d.followed || []).map(f => {
+    const m = /^(\d{4}-\d{2}-\d{2})-(.+)\.json$/.exec(f.file || "");
+    return { ...f, created_day: f.created_day || (m && m[1]) || "", dex: f.dex || (m && m[2]) || "" };
+  }).filter(f => f.sample && f.created_day && f.dex);
   document.getElementById("follow").innerHTML = fol.length
     ? fol.sort((a, b) => b.created_day.localeCompare(a.created_day) || a.dex.localeCompare(b.dex)).map(f =>
         `<tr><td>${name(f.dex)} · ${f.created_day}</td><td>${f.age_days} d</td>${rate(f.alive, f.sample)}<td>${fmt(f.listed)} of ${fmt(f.sample)}</td></tr>`).join("")
