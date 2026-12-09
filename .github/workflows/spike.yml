@@ -22,6 +22,7 @@ jobs:
         env:
           COINGECKO_API_KEY: ${{ secrets.COINGECKO_API_KEY }}
           SPIKE_MAX_CALLS: "1500"
+          SPIKE_STEP_H: "4"
         run: |
           test -n "$COINGECKO_API_KEY" || { echo "COINGECKO_API_KEY secret is not set"; exit 1; }
           mkdir -p spike/results

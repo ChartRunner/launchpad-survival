@@ -28,30 +28,45 @@ def get(path: str, params: dict[str, object]) -> dict:
         return json.load(r)
 
 
+def count(params: dict[str, object], state: dict[str, int]) -> dict[str, object]:
+    """Page through one megafilter query. Reports pools, unique ids, pages and why paging ended."""
+    ids: set[str] = set()
+    n, page, end, created = 0, 1, "?", []
+    while True:
+        try:
+            data = get("/pools/megafilter", {**params, "page": page}).get("data", [])
+        except Exception as exc:  # noqa: BLE001 - spike reports whatever stops paging
+            end = f"error on page {page}: {type(exc).__name__} {getattr(exc, 'code', '')}"; break
+        state["calls"] += 1
+        if not data:
+            end = f"empty page {page}"; break
+        n += len(data); page += 1
+        for row in data:
+            ids.add(str(row.get("id")))
+            stamp = (row.get("attributes") or {}).get("pool_created_at")
+            if stamp:
+                created.append(stamp)
+        if state["calls"] >= MAX_CALLS:
+            end = f"stopped at {MAX_CALLS} calls"; break
+    return {"pools": n, "unique": len(ids), "pages": page - 1, "end": end,
+            "created_min": min(created) if created else None, "created_max": max(created) if created else None}
+
+
 def main() -> None:
     dex, age_h, window_h = sys.argv[1], int(sys.argv[2]), int(sys.argv[3])
-    t0, calls = time.time(), 0
-    dexes = get("/networks/solana/dexes", {"page": 1}); calls += 1
-    print("dex ids page 1:", [d["id"] for d in dexes.get("data", [])][:40])
-    for alive in (False, True):
-        params: dict[str, object] = {"networks": "solana", "dexes": dex, "pool_created_hour_min": age_h,
-                                     "pool_created_hour_max": age_h + window_h, "sort": "pool_created_at_desc"}
-        if alive:
-            params.update(reserve_in_usd_min=1000, h24_volume_usd_min=1)
-        n, page, end = 0, 1, "?"
-        while True:
-            try:
-                data = get("/pools/megafilter", {**params, "page": page}).get("data", [])
-            except Exception as exc:  # noqa: BLE001 - spike reports whatever stops paging
-                end = f"error on page {page}: {exc}"; break
-            calls += 1
-            if not data:
-                end = f"empty page {page}"; break
-            n += len(data); page += 1
-            if calls >= MAX_CALLS:
-                end = f"stopped at {MAX_CALLS} calls"; break
-        print(json.dumps({"dex": dex, "alive_filter": alive, "pools": n, "pages": page - 1, "end": end}))
-    print(json.dumps({"calls": calls, "seconds": round(time.time() - t0, 1)}))
+    step_h = int(os.environ.get("SPIKE_STEP_H") or window_h)
+    t0, state = time.time(), {"calls": 0}
+    filters = {"all": {}, "reserve": {"reserve_in_usd_min": 1000},
+               "alive": {"reserve_in_usd_min": 1000, "h24_volume_usd_min": 1}}
+    totals = {k: 0 for k in filters}
+    for lo in range(age_h, age_h + window_h, step_h):
+        for name, extra in filters.items():
+            params: dict[str, object] = {"networks": "solana", "dexes": dex, "pool_created_hour_min": lo,
+                                         "pool_created_hour_max": lo + step_h, "sort": "pool_created_at_desc", **extra}
+            r = count(params, state)
+            totals[name] += int(r["pools"])
+            print(json.dumps({"dex": dex, "hours": [lo, lo + step_h], "filter": name, **r}))
+    print(json.dumps({"dex": dex, "totals": totals, "calls": state["calls"], "seconds": round(time.time() - t0, 1)}))
 
 
 if __name__ == "__main__":
