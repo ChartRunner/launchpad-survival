@@ -22,11 +22,17 @@ jobs:
         env:
           COINGECKO_API_KEY: ${{ secrets.COINGECKO_API_KEY }}
           SPIKE_MAX_CALLS: "1500"
+          # Inputs go through env and are checked, never pasted into the script (shell injection).
+          DEX: ${{ inputs.dex || 'pump-fun' }}
+          AGE_H: ${{ inputs.age_h || '168' }}
+          WINDOW_H: ${{ inputs.window_h || '24' }}
         run: |
           test -n "$COINGECKO_API_KEY" || { echo "COINGECKO_API_KEY secret is not set"; exit 1; }
+          [[ "$DEX" =~ ^[a-z0-9-]{1,40}$ ]] || { echo "invalid dex"; exit 1; }
+          [[ "$AGE_H" =~ ^[0-9]{1,5}$ && "$WINDOW_H" =~ ^[0-9]{1,4}$ ]] || { echo "invalid hours"; exit 1; }
           mkdir -p spike/results
-          out="spike/results/$(date -u +%Y%m%dT%H%M%SZ)-${{ inputs.dex || 'pump-fun' }}.jsonl"
-          python3 spike/count_cohort.py "${{ inputs.dex || 'pump-fun' }}" "${{ inputs.age_h || '168' }}" "${{ inputs.window_h || '24' }}" | tee "$out"
+          out="spike/results/$(date -u +%Y%m%dT%H%M%SZ)-$DEX.jsonl"
+          python3 spike/count_cohort.py "$DEX" "$AGE_H" "$WINDOW_H" | tee "$out"
           echo "OUT=$out" >> "$GITHUB_ENV"
       - name: commit counts
         run: |
