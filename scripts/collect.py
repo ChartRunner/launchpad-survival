@@ -165,8 +165,10 @@ class Follow:
         for path in sorted(self.folder.glob("*.json")):
             cohort = json.loads(path.read_text())
             age = (self.now.date() - datetime.strptime(cohort["created_day"], "%Y-%m-%d").date()).days
+            ident = {"file": path.name, "dex": cohort["dex"], "created_day": cohort["created_day"],
+                     "by_age": {str(c["age_days"]): c for c in cohort["checks"].values()}}
             if age > FOLLOW_DAYS or today in cohort["checks"]:
-                out.append({"file": path.name, "age_days": age, **cohort["checks"].get(today, {})})
+                out.append({**ident, "age_days": age, **cohort["checks"].get(today, {})})
                 continue
             listed = alive = 0
             try:
@@ -181,13 +183,14 @@ class Follow:
                         listed += 1
                         alive += self._alive(row.get("attributes") or {})
             except (RuntimeError, Budget) as exc:
-                out.append({"file": path.name, "age_days": age, "error": str(exc)})
+                out.append({**ident, "age_days": age, "error": str(exc)})
                 continue
             check = {"age_days": age, "sample": len(cohort["addresses"]), "listed": listed, "alive": alive,
                      "alive_pct": round(alive / len(cohort["addresses"]) * 100, 1) if cohort["addresses"] else None}
             cohort["checks"][today] = check
             path.write_text(json.dumps(cohort, indent=1) + "\n")
-            out.append({"file": path.name, "dex": cohort["dex"], "created_day": cohort["created_day"], **check})
+            ident["by_age"][str(age)] = check
+            out.append({**ident, **check})
         return out
 
 

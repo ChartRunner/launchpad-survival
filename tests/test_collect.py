@@ -90,5 +90,7 @@ class FollowTest(unittest.TestCase):
             self.assertEqual(counter.calls, 2)
             again = collect.Follow(Path(tmp), counter, "solana", CONFIG["alive"], NOW).check_all()
             self.assertEqual(counter.calls, 2)  # one check per day
+            self.assertEqual((again[0]["dex"], again[0]["created_day"], again[0]["alive"]), ("pump-fun", "2026-12-08", 16))
+            self.assertEqual(again[0]["by_age"]["1"]["alive"], 16)
             later = collect.Follow(Path(tmp), counter, "solana", CONFIG["alive"], NOW + timedelta(days=1)).check_all()
             self.assertEqual(later[0]["age_days"], 2)

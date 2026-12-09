@@ -4,97 +4,168 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Launchpad Survival · Solana</title>
+<meta name="description" content="We follow Solana launchpad pools from their first day and count how many are still alive a day, a week and a month later. Data provided by CoinGecko API.">
 <style>
   :root { --bg:#0b0d12; --card:#141821; --line:#232938; --text:#e8ebf2; --muted:#8a93a6; --accent:#7cf0b5; --warn:#f0c46b; }
   * { box-sizing:border-box; }
   body { margin:0; background:var(--bg); color:var(--text); font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif; }
-  main { max-width:880px; margin:0 auto; padding:32px 20px 48px; }
-  h1 { font-size:28px; margin:0 0 4px; }
-  h2 { font-size:18px; margin:28px 0 6px; }
-  .sub { color:var(--muted); margin:0 0 14px; }
-  .share { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px 18px; margin-bottom:8px; font-size:17px; }
-  .share b { color:var(--accent); }
-  table { width:100%; border-collapse:collapse; background:var(--card); border:1px solid var(--line); border-radius:12px; overflow:hidden; }
-  th, td { padding:12px 14px; text-align:right; border-bottom:1px solid var(--line); }
+  main { max-width:1200px; margin:0 auto; padding:40px 24px 56px; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:20px 36px; align-items:start; }
+  h1 { font-size:28px; margin:0 0 6px; }
+  h2 { font-size:17px; margin:26px 0 10px; }
+  .col > h2:first-child { margin-top:0; }
+  .sub { color:var(--muted); margin:0 0 18px; }
+  .hero { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px 18px; font-size:19px; line-height:1.4; }
+  .hero b { color:var(--accent); }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; overflow:hidden; }
+  .bar-row { display:grid; grid-template-columns:150px minmax(0,1fr) 64px; gap:14px; align-items:center; padding:12px 16px; border-bottom:1px solid var(--line); }
+  .bar-row:last-child { border-bottom:0; }
+  .bar-row small { display:block; color:var(--muted); font-size:12px; }
+  .bar { height:8px; background:var(--line); border-radius:4px; }
+  .bar i { display:block; height:8px; background:var(--accent); border-radius:4px; }
+  .pct { text-align:right; font-weight:600; font-size:17px; }
+  table { width:100%; border-collapse:collapse; }
+  th, td { padding:11px 14px; text-align:right; border-bottom:1px solid var(--line); white-space:nowrap; }
   th:first-child, td:first-child { text-align:left; }
-  th { color:var(--muted); font-weight:500; font-size:13px; }
+  th { color:var(--muted); font-weight:500; font-size:12px; }
   tr:last-child td { border-bottom:0; }
-  .rate { font-size:20px; font-weight:600; }
-  .n { display:block; color:var(--muted); font-size:12px; }
-  .bar { height:4px; background:var(--line); border-radius:2px; margin-top:6px; }
-  .bar i { display:block; height:4px; background:var(--accent); border-radius:2px; }
-  .meta { color:var(--muted); font-size:13px; margin-top:24px; }
-  .meta p { margin:4px 0; }
+  td.later { color:var(--muted); }
+  .share { border:1px dashed var(--line); border-radius:12px; padding:14px 16px; }
+  .share p { margin:0 0 12px; font-size:16px; }
+  .btns { display:flex; gap:8px; flex-wrap:wrap; }
+  .btn { display:inline-block; border:1px solid var(--accent); color:var(--accent); background:none; border-radius:8px; padding:9px 14px; font:600 14px system-ui,sans-serif; cursor:pointer; text-decoration:none; }
+  details { margin-top:18px; }
+  summary { cursor:pointer; color:var(--text); }
+  details p { color:var(--muted); font-size:14px; }
+  .meta { color:var(--muted); font-size:12.5px; margin-top:16px; }
+  .meta p { margin:3px 0; }
   .err { color:var(--warn); }
   a { color:var(--accent); }
+  @media (max-width: 820px) {
+    main { grid-template-columns:1fr; padding:28px 16px 40px; }
+    .bar-row { grid-template-columns:110px minmax(0,1fr) 56px; }
+    .opt { display:none; }
+  }
 </style>
 </head>
 <body>
 <main>
-  <h1>Launchpad Survival · Solana</h1>
-  <p class="sub">Of the pools that launch on each Solana launchpad, how many still have liquidity and trading a day, a week, a month later?</p>
-  <div class="share" id="share">Loading…</div>
-
-  <h2>Pools from yesterday that still live</h2>
-  <table>
-    <thead><tr><th>Launchpad</th><th>Alive after 1 day</th><th>On-chain sample</th></tr></thead>
-    <tbody id="rows"></tbody>
-  </table>
-
-  <h2>Followed cohorts</h2>
-  <p class="sub">On its first day, up to 1,000 pools of each launchpad's cohort are stored and checked again every day. This is the honest survival curve, because older pools drop out of the listings.</p>
-  <table>
-    <thead><tr><th>Launchpad · launched</th><th>Age</th><th>Alive</th><th>Still listed</th></tr></thead>
-    <tbody id="follow"></tbody>
-  </table>
-
-  <h2>How many pools CoinGecko still lists</h2>
-  <p class="sub">Pools listed today per launchpad, from one 24-hour window that many days ago. Not a survival rate: dead pools leave the list.</p>
-  <table>
-    <thead><tr><th>Launchpad</th><th>1 day ago</th><th>7 days ago</th><th>30 days ago</th></tr></thead>
-    <tbody id="listed"></tbody>
-  </table>
-
-  <div class="meta" id="meta"></div>
+  <div class="col">
+    <h1>Launchpad Survival · Solana</h1>
+    <p class="sub">We follow every launchpad's pools from their first day. How many are still alive a day, a week, a month later?</p>
+    <div class="hero" id="hero">Loading…</div>
+    <h2 id="bars-title">Alive after day 1</h2>
+    <div class="card" id="bars"></div>
+    <details>
+      <summary>Why not count the pools CoinGecko still lists?</summary>
+      <p>Because dead pools leave the list. Counting today's listings for a launch day a week or a month ago gives far too few pools, so the share that looks alive is far too high. The table shows how many pools are still listed from one 24-hour launch window per age.</p>
+      <div class="card"><table>
+        <thead><tr><th>Launchpad</th><th>Launched 1 day ago</th><th>7 days ago</th><th>30 days ago</th></tr></thead>
+        <tbody id="listed"></tbody>
+      </table></div>
+    </details>
+  </div>
+  <div class="col">
+    <h2 id="follow-title">Followed cohorts</h2>
+    <div class="card"><table>
+      <thead><tr><th id="follow-head">Launchpad</th><th>Day 1</th><th>Day 7</th><th>Day 30</th><th class="opt">On-chain sample</th></tr></thead>
+      <tbody id="follow"></tbody>
+    </table></div>
+    <h2>Share</h2>
+    <div class="share">
+      <p id="share-text">–</p>
+      <div class="btns"><button class="btn" id="copy" type="button">Copy</button><a class="btn" id="tweet" href="#" target="_blank" rel="noopener">Post on X</a></div>
+    </div>
+    <div class="meta" id="meta"></div>
+  </div>
 </main>
 <script>
 const NAMES = { "pump-fun": "pump.fun", "pumpswap": "PumpSwap", "raydium-launchlab": "Raydium LaunchLab", "meteora-dbc": "Meteora DBC" };
-const fmt = n => n == null ? "–" : n.toLocaleString("en-US");
-const pct = (a, b) => (a == null || !b) ? null : a / b * 100;
 const name = dex => NAMES[dex] || dex;
-function rate(alive, total, err) {
-  const r = pct(alive, total);
-  if (r == null) return `<td title="${String(err || "not read").replace(/"/g, "")}">–<span class="n">not read</span></td>`;
-  return `<td><span class="rate">${r.toFixed(1)} %</span><span class="n">${fmt(alive)} of ${fmt(total)}</span><div class="bar"><i style="width:${Math.min(100, r)}%"></i></div></td>`;
+const fmt = n => n == null ? "–" : n.toLocaleString("en-US");
+const pctOf = (a, b) => (a == null || !b) ? null : a / b * 100;
+const p1 = r => r.toFixed(1) + " %";
+const day = iso => new Date(iso + "T00:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" });
+const addDays = (iso, n) => new Date(Date.parse(iso + "T00:00:00Z") + n * 864e5).toISOString().slice(0, 10);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+// One followed cohort file per launchpad and launch day: YYYY-MM-DD-<dex>.json. Older data files lack dex/created_day
+// and by_age, so both are derived from the file name and the cohort file itself.
+async function loadFollowed(d) {
+  const rows = (d.followed || []).map(f => {
+    const m = /^(\d{4}-\d{2}-\d{2})-(.+)\.json$/.exec(f.file || "");
+    return { ...f, created_day: f.created_day || (m && m[1]) || "", dex: f.dex || (m && m[2]) || "" };
+  }).filter(f => f.created_day && f.dex);
+  await Promise.all(rows.map(async f => {
+    if (f.by_age) return;
+    try {
+      const c = await (await fetch("data/cohorts/" + encodeURIComponent(f.file), { cache: "no-store" })).json();
+      f.by_age = Object.fromEntries(Object.values(c.checks || {}).map(x => [String(x.age_days), x]));
+    } catch { f.by_age = {}; }
+  }));
+  return rows;
 }
-fetch("data/latest.json", { cache: "no-store" }).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(d => {
+
+function cell(f, n, today) {
+  const c = f.by_age && f.by_age[String(n)];
+  if (c && c.sample) return `<td>${p1(pctOf(c.alive, c.sample))}</td>`;
+  const due = addDays(f.created_day, n);
+  return due > today ? `<td class="later" title="This value comes on ${day(due)}">${day(due)}</td>` : `<td class="later" title="Not checked on that day">–</td>`;
+}
+
+fetch("data/latest.json", { cache: "no-store" }).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(async d => {
+  const today = d.read_at.slice(0, 10);
+  const followed = await loadFollowed(d);
+  const sample = Object.fromEntries(d.launchpads.map(lp => [lp.dex, lp.onchain_sample]));
+
+  // Lead: the newest cohort that has its day-1 check.
+  const withDay1 = followed.filter(f => f.by_age && f.by_age["1"] && f.by_age["1"].sample);
+  const leadDay = withDay1.map(f => f.created_day).sort().pop();
+  const lead = withDay1.filter(f => f.created_day === leadDay)
+    .map(f => ({ dex: f.dex, ...f.by_age["1"], pct: pctOf(f.by_age["1"].alive, f.by_age["1"].sample) }))
+    .sort((a, b) => b.pct - a.pct);
+  const pf = lead.find(x => x.dex === "pump-fun") || lead[0];
+
+  if (pf) {
+    document.getElementById("hero").innerHTML = `Of ${fmt(pf.sample)} ${name(pf.dex)} pools launched on ${day(leadDay)}, <b>${fmt(pf.alive)} (${p1(pf.pct)})</b> were still alive one day later.`;
+    document.getElementById("bars-title").textContent = `Alive after day 1 · cohort of ${day(leadDay)}`;
+    document.getElementById("bars").innerHTML = lead.map(x =>
+      `<div class="bar-row"><div>${name(x.dex)}<small>${fmt(x.alive)} of ${fmt(x.sample)}</small></div><div class="bar"><i style="width:${Math.min(100, x.pct)}%"></i></div><div class="pct">${p1(x.pct)}</div></div>`).join("");
+    const best = lead[0], worst = lead[lead.length - 1];
+    const parts = [`Only ${p1(pf.pct)} of ${name(pf.dex)} launches survive their first day.`];
+    if (best.dex !== pf.dex) parts.push(`${name(best.dex)}: ${p1(best.pct)}.`);
+    if (worst.dex !== pf.dex && worst.dex !== best.dex) parts.push(`${name(worst.dex)}: ${p1(worst.pct)}.`);
+    const text = `${parts.join(" ")} (Solana, cohort of ${day(leadDay)}, data by CoinGecko)`;
+    document.getElementById("share-text").textContent = `“${text}”`;
+    const url = location.origin + location.pathname;
+    document.getElementById("tweet").href = "https://x.com/intent/post?text=" + encodeURIComponent(text + " " + url);
+    document.getElementById("copy").onclick = () => navigator.clipboard.writeText(text + " " + url).then(() => { document.getElementById("copy").textContent = "Copied"; });
+  } else {
+    document.getElementById("hero").textContent = "The first followed cohort has no day-1 check yet.";
+    document.getElementById("bars").innerHTML = `<div class="bar-row"><div>–</div><div></div><div></div></div>`;
+  }
+
+  // Table: the oldest followed cohort per launchpad, so Day 7 and Day 30 fill in over time.
+  const oldestDay = followed.map(f => f.created_day).sort()[0];
+  const rows = followed.filter(f => f.created_day === oldestDay).sort((a, b) => name(a.dex).localeCompare(name(b.dex)));
+  document.getElementById("follow-head").textContent = oldestDay ? `Launchpad · launched ${day(oldestDay)}` : "Launchpad";
+  document.getElementById("follow").innerHTML = rows.length ? rows.map(f => {
+    const s = sample[f.dex];
+    return `<tr><td>${name(f.dex)}</td>${cell(f, 1, today)}${cell(f, 7, today)}${cell(f, 30, today)}<td class="opt">${s ? `${s.exist} of ${s.checked}` : "–"}</td></tr>`;
+  }).join("") : `<tr><td colspan="5">–</td></tr>`;
+
   const byDays = (lp, n) => lp.cohorts.find(c => c.days === n) || {};
-  document.getElementById("rows").innerHTML = d.launchpads.map(lp => {
-    const c = byDays(lp, 1), s = lp.onchain_sample;
-    return `<tr><td>${name(lp.dex)}</td>${rate(c.alive, c.pools, c.error)}<td>${s ? `${s.exist} of ${s.checked} found` : "–"}</td></tr>`;
-  }).join("");
   document.getElementById("listed").innerHTML = d.launchpads.map(lp =>
     `<tr><td>${name(lp.dex)}</td>${[1, 7, 30].map(n => `<td>${fmt(byDays(lp, n).pools)}</td>`).join("")}</tr>`).join("");
-  const fol = (d.followed || []).filter(f => f.sample);
-  document.getElementById("follow").innerHTML = fol.length
-    ? fol.sort((a, b) => b.created_day.localeCompare(a.created_day) || a.dex.localeCompare(b.dex)).map(f =>
-        `<tr><td>${name(f.dex)} · ${f.created_day}</td><td>${f.age_days} d</td>${rate(f.alive, f.sample)}<td>${fmt(f.listed)} of ${fmt(f.sample)}</td></tr>`).join("")
-    : `<tr><td colspan="4">–</td></tr>`;
-  const pf = d.launchpads.find(lp => lp.dex === "pump-fun");
-  const c1 = pf ? byDays(pf, 1) : {};
-  const r1 = pct(c1.alive, c1.pools);
-  document.getElementById("share").innerHTML = r1 != null
-    ? `Of ${fmt(c1.pools)} pump.fun pools from yesterday, <b>${fmt(c1.alive)} (${r1.toFixed(1)} %)</b> still have liquidity and trading today.`
-    : "No 1-day count could be read today.";
+
   const rule = d.alive_rule || {};
+  const small = rows.filter(f => f.by_age && f.by_age["1"] && f.by_age["1"].sample < 1000).map(f => `${name(f.dex)}: all ${fmt(f.by_age["1"].sample)}`);
   document.getElementById("meta").innerHTML = `
-    <p>Read ${d.read_at.replace("T", " ").replace("Z", " UTC")} · ${fmt(d.calls)} API calls · source: ${d.source} and /onchain/networks/solana/pools/multi.</p>
-    <p>Cohort = pools created in one ${d.cohort_window_hours}-hour window. Alive = liquidity ≥ $${fmt(rule.reserve_in_usd_min)} and 24 h volume ≥ $${fmt(rule.h24_volume_usd_min)}. Counted: pools CoinGecko lists for the launchpad, not every token created there. A dash means the count could not be read, never zero.</p>
-    <p>On-chain sample: up to five alive pools per launchpad, checked to exist on Solana with getAccountInfo.</p>
-    <p>Data by <a href="https://www.coingecko.com/en/api" rel="noopener">CoinGecko API</a>.</p>`;
+    <p>Alive = liquidity ≥ $${fmt(rule.reserve_in_usd_min)} and 24 h volume ≥ $${fmt(rule.h24_volume_usd_min)}. Sample: up to 1,000 pools per launchpad from one ${d.cohort_window_hours}-hour launch window${small.length ? ` (${esc(small.join(", "))})` : ""}, checked again every day via /onchain/networks/solana/pools/multi. Day 7 and Day 30 show the date the value comes.</p>
+    <p>On-chain: up to 5 alive pools per launchpad checked to exist on Solana (getAccountInfo). Read ${esc(d.read_at.replace("T", " ").replace("Z", " UTC"))}, ${fmt(d.calls)} API calls.</p>
+    <p>Data provided by <a href="https://www.coingecko.com/en/api" rel="noopener">CoinGecko API</a>.</p>`;
 }).catch(e => {
-  document.getElementById("share").innerHTML = `<span class="err">No data could be loaded (${e.message}). Nothing is shown rather than a guess.</span>`;
-  document.getElementById("meta").innerHTML = `<p>Data by <a href="https://www.coingecko.com/en/api">CoinGecko API</a>.</p>`;
+  document.getElementById("hero").innerHTML = `<span class="err">No data could be loaded (${esc(e.message)}). Nothing is shown rather than a guess.</span>`;
+  document.getElementById("meta").innerHTML = `<p>Data provided by <a href="https://www.coingecko.com/en/api">CoinGecko API</a>.</p>`;
 });
 </script>
 </body>
