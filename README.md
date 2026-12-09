@@ -7,7 +7,7 @@ survival rate per launchpad and one sentence you can share.
 Built for the Superteam × CoinGecko **Long Tail** hackathon, track _Analytics, Data & Media_. New project, started
 9 December 2026.
 
-- Live page: `[link]`
+- Live page: https://launchpad-survival-ashy.vercel.app
 - Demo video: `[link]`
 
 ## Setup
@@ -37,7 +37,11 @@ over a public RPC) to confirm the pool account exists; the page marks the sample
 
 ## Method
 
-`[2–4 screenshots]`
+![Desktop: day-1 survival per launchpad, followed cohorts, share text](docs/screenshot-desktop.png)
+
+![Phone](docs/screenshot-mobile.png)
+
+Screenshots of the live page with the data in `data/latest.json` (cohort launched 8 Dec 2026, read 9 Dec 2026 15:15 UTC).
 
 "Alive" = liquidity ≥ $1,000 and 24 h volume > 0 (`config.json`).
 
