@@ -1,0 +1,37 @@
+name: spike
+# S0: count one cohort through the pools megafilter with the repo secret, and commit the counts back to the branch.
+# Runs on a push to spike/** or by hand. Reads only. The key comes from the secret and is never printed.
+on:
+  push:
+    branches: ["spike/**"]
+  workflow_dispatch:
+    inputs:
+      dex: { description: "DEX id", default: "pump-fun" }
+      age_h: { description: "Cohort age in hours", default: "168" }
+      window_h: { description: "Cohort window in hours", default: "24" }
+permissions:
+  contents: write
+concurrency: { group: spike, cancel-in-progress: false }
+jobs:
+  count:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: count cohort
+        env:
+          COINGECKO_API_KEY: ${{ secrets.COINGECKO_API_KEY }}
+          SPIKE_MAX_CALLS: "1500"
+        run: |
+          test -n "$COINGECKO_API_KEY" || { echo "COINGECKO_API_KEY secret is not set"; exit 1; }
+          mkdir -p spike/results
+          out="spike/results/$(date -u +%Y%m%dT%H%M%SZ)-${{ inputs.dex || 'pump-fun' }}.jsonl"
+          python3 spike/count_cohort.py "${{ inputs.dex || 'pump-fun' }}" "${{ inputs.age_h || '168' }}" "${{ inputs.window_h || '24' }}" | tee "$out"
+          echo "OUT=$out" >> "$GITHUB_ENV"
+      - name: commit counts
+        run: |
+          git config user.name "spike-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add spike/results
+          git commit -m "spike: cohort counts ${OUT##*/}"
+          git push

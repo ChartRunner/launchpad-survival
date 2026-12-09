@@ -1,0 +1,8 @@
+{
+  "network": "solana",
+  "launchpads": ["pump-fun", "pumpswap", "raydium-launchlab", "meteora-dbc"],
+  "cohorts_days": [1, 7, 30],
+  "cohort_window_hours": 24,
+  "alive": { "reserve_in_usd_min": 1000, "h24_volume_usd_min": 1 },
+  "max_calls_per_run": 20000
+}
