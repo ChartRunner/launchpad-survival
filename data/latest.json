@@ -12,13 +12,20 @@
      "listed": 1000,
      "alive": 14,
      "alive_pct": 1.4
+    },
+    "2": {
+     "age_days": 2,
+     "sample": 1000,
+     "listed": 1000,
+     "alive": 7,
+     "alive_pct": 0.7
     }
    },
-   "age_days": 1,
+   "age_days": 2,
    "sample": 1000,
    "listed": 1000,
-   "alive": 14,
-   "alive_pct": 1.4
+   "alive": 7,
+   "alive_pct": 0.7
   },
   {
    "file": "2026-12-08-pump-fun.json",
@@ -31,13 +38,20 @@
      "listed": 1000,
      "alive": 65,
      "alive_pct": 6.5
+    },
+    "2": {
+     "age_days": 2,
+     "sample": 1000,
+     "listed": 1000,
+     "alive": 28,
+     "alive_pct": 2.8
     }
    },
-   "age_days": 1,
+   "age_days": 2,
    "sample": 1000,
    "listed": 1000,
-   "alive": 65,
-   "alive_pct": 6.5
+   "alive": 28,
+   "alive_pct": 2.8
   },
   {
    "file": "2026-12-08-pumpswap.json",
@@ -50,13 +64,20 @@
      "listed": 1000,
      "alive": 88,
      "alive_pct": 8.8
+    },
+    "2": {
+     "age_days": 2,
+     "sample": 1000,
+     "listed": 1000,
+     "alive": 58,
+     "alive_pct": 5.8
     }
    },
-   "age_days": 1,
+   "age_days": 2,
    "sample": 1000,
    "listed": 1000,
-   "alive": 88,
-   "alive_pct": 8.8
+   "alive": 58,
+   "alive_pct": 5.8
   },
   {
    "file": "2026-12-08-raydium-launchlab.json",
@@ -69,16 +90,99 @@
      "listed": 512,
      "alive": 139,
      "alive_pct": 27.1
+    },
+    "2": {
+     "age_days": 2,
+     "sample": 512,
+     "listed": 512,
+     "alive": 15,
+     "alive_pct": 2.9
+    }
+   },
+   "age_days": 2,
+   "sample": 512,
+   "listed": 512,
+   "alive": 15,
+   "alive_pct": 2.9
+  },
+  {
+   "file": "2026-12-09-meteora-dbc.json",
+   "dex": "meteora-dbc",
+   "created_day": "2026-12-09",
+   "by_age": {
+    "1": {
+     "age_days": 1,
+     "sample": 1000,
+     "listed": 1000,
+     "alive": 30,
+     "alive_pct": 3.0
     }
    },
    "age_days": 1,
-   "sample": 512,
-   "listed": 512,
-   "alive": 139,
-   "alive_pct": 27.1
+   "sample": 1000,
+   "listed": 1000,
+   "alive": 30,
+   "alive_pct": 3.0
+  },
+  {
+   "file": "2026-12-09-pump-fun.json",
+   "dex": "pump-fun",
+   "created_day": "2026-12-09",
+   "by_age": {
+    "1": {
+     "age_days": 1,
+     "sample": 1000,
+     "listed": 1000,
+     "alive": 82,
+     "alive_pct": 8.2
+    }
+   },
+   "age_days": 1,
+   "sample": 1000,
+   "listed": 1000,
+   "alive": 82,
+   "alive_pct": 8.2
+  },
+  {
+   "file": "2026-12-09-pumpswap.json",
+   "dex": "pumpswap",
+   "created_day": "2026-12-09",
+   "by_age": {
+    "1": {
+     "age_days": 1,
+     "sample": 1000,
+     "listed": 1000,
+     "alive": 102,
+     "alive_pct": 10.2
+    }
+   },
+   "age_days": 1,
+   "sample": 1000,
+   "listed": 1000,
+   "alive": 102,
+   "alive_pct": 10.2
+  },
+  {
+   "file": "2026-12-09-raydium-launchlab.json",
+   "dex": "raydium-launchlab",
+   "created_day": "2026-12-09",
+   "by_age": {
+    "1": {
+     "age_days": 1,
+     "sample": 426,
+     "listed": 426,
+     "alive": 38,
+     "alive_pct": 8.9
+    }
+   },
+   "age_days": 1,
+   "sample": 426,
+   "listed": 426,
+   "alive": 38,
+   "alive_pct": 8.9
   }
  ],
- "read_at": "2026-12-09T15:15:09Z",
+ "read_at": "2026-12-10T23:02:29Z",
  "source": "CoinGecko API, /onchain/pools/megafilter",
  "network": "solana",
  "alive_rule": {
@@ -86,8 +190,8 @@
   "h24_volume_usd_min": 1
  },
  "cohort_window_hours": 24,
- "calls": 2972,
- "seconds": 805.1,
+ "calls": 3417,
+ "seconds": 944.7,
  "launchpads": [
   {
    "dex": "pump-fun",
@@ -98,9 +202,9 @@
       24,
       48
      ],
-     "pools": 38780,
-     "alive": 3201,
-     "alive_pct": 8.3
+     "pools": 40953,
+     "alive": 3860,
+     "alive_pct": 9.4
     },
     {
      "days": 7,
@@ -108,9 +212,9 @@
       168,
       192
      ],
-     "pools": 5037,
-     "alive": 200,
-     "alive_pct": 4.0
+     "pools": 6357,
+     "alive": 218,
+     "alive_pct": 3.4
     },
     {
      "days": 30,
@@ -118,20 +222,20 @@
       720,
       744
      ],
-     "pools": 206,
-     "alive": 39,
-     "alive_pct": 18.9
+     "pools": 226,
+     "alive": 53,
+     "alive_pct": 23.5
     }
    ],
    "onchain_sample": {
     "checked": 5,
     "exist": 5,
     "addresses": {
-     "4QcnYdLdKNLXBnnTSSygSYvgkFqLEmjN3KyN3qEbYA6Z": true,
-     "DfkEcRoGbH2hWRwnSkn9gMWHB39kf5WVWT4brbRzn5N2": true,
-     "58XodAAWQvcLqvbtVBavHNik8xoTLuGLAt7MbRPZuwuw": true,
-     "F673yzdh1dfGVCRrf2kpVVnA3UDvNhqbvR7HqpcqsbFf": true,
-     "AdBCbj2T17Tu1Z9s478466XZNykT8Roy2D2GGAmjUQaN": true
+     "CozPRKokqXy3QRQ8vf2FRbKwk9aYqkkt8N1QLjgPo3rS": true,
+     "DUMQvfbK3vAQf5GXnK5SMKYq9T4VtJysc3qXCZWyEXGh": true,
+     "2rUatYnxk3SomDmsJT3SXPkBHfZVDi1fi7ydTvey6vtX": true,
+     "E9LrSpxwDFpGRZKRsDuVtn8iEuVEEmo9KDYBZfSCV93y": true,
+     "9SUZ6fBuX8rS9Mdu6cX7yBsMJRHzjowLgU1kfGUafi7y": true
     }
    }
   },
@@ -144,9 +248,9 @@
       24,
       48
      ],
-     "pools": 3091,
-     "alive": 243,
-     "alive_pct": 7.9
+     "pools": 3271,
+     "alive": 282,
+     "alive_pct": 8.6
     },
     {
      "days": 7,
@@ -154,9 +258,9 @@
       168,
       192
      ],
-     "pools": 822,
-     "alive": 98,
-     "alive_pct": 11.9
+     "pools": 920,
+     "alive": 114,
+     "alive_pct": 12.4
     },
     {
      "days": 30,
@@ -164,20 +268,20 @@
       720,
       744
      ],
-     "pools": 82,
-     "alive": 33,
-     "alive_pct": 40.2
+     "pools": 95,
+     "alive": 31,
+     "alive_pct": 32.6
     }
    ],
    "onchain_sample": {
     "checked": 5,
     "exist": 5,
     "addresses": {
-     "2a4Yx5z6BJVDrXkdM2f9QDrZkdB2FMxbMhS81RvHG94X": true,
-     "8ZAuFSaumPX7WvzFnZf5VsGkJPwrA48cCC4dssLABVnD": true,
-     "38NE8XyRfFbzmVAjWvEPujYRKxxEKWnMxWHjRHscT3FU": true,
-     "GMzWKhNcNrWcawk4KHZgNBdJjNmGATgcVtfBy91iQLa5": true,
-     "3XzSpErKWjiS198iBweQvbtn7XNdYkwiBDwx6sDwHV9n": true
+     "m4T6jXPSKp3kQ3Rp94jaokibbFxDnThdqPvNTx7M4kh": true,
+     "6eds6atUQtBxUn9y6MDezpmVSn7iuisoMPHTeDBqW86n": true,
+     "3j357VD95i1bX7Mo9WsQZUKEgZy6QLPJwSNBPfNnhbgf": true,
+     "ET6itJRo87U7miDJDSVWgGKCk66jMw5R6EqgdneqTBxD": true,
+     "GcnbNLHpx82GtFdKHKV1zx9WspvP1uK5sRYEiJdUZK9U": true
     }
    }
   },
@@ -190,9 +294,9 @@
       24,
       48
      ],
-     "pools": 530,
-     "alive": 138,
-     "alive_pct": 26.0
+     "pools": 426,
+     "alive": 38,
+     "alive_pct": 8.9
     },
     {
      "days": 7,
@@ -200,9 +304,9 @@
       168,
       192
      ],
-     "pools": 62,
+     "pools": 46,
      "alive": 1,
-     "alive_pct": 1.6
+     "alive_pct": 2.2
     },
     {
      "days": 30,
@@ -210,8 +314,8 @@
       720,
       744
      ],
-     "pools": 24,
-     "alive": 6,
+     "pools": 8,
+     "alive": 2,
      "alive_pct": 25.0
     }
    ],
@@ -219,11 +323,11 @@
     "checked": 5,
     "exist": 5,
     "addresses": {
-     "21ebCVt9qFLPCFWLvsV86N2UUCLKFBpmqxw68Uu1E3hp": true,
-     "AzEsqttUjeMpF6dtnMSLVwmrLfPSWKZzV2qRHrn41X5g": true,
-     "2bY8FxBjjSTnqSK9dZXSgwrFeNkJaSbYFEjGDo45hNoi": true,
-     "DN5S4e4HUzfjBJoDru2yqNxksZ7fsdmW7XogZ63n32WY": true,
-     "Ax9QgdpVwZ5cg3nWjBvcUEfKWxA69KvcU6Y6ZA6usxou": true
+     "FqHehKMjsrsNHDaN8PfUKkGRpNSwiLnvNcEUi3ZkcNTU": true,
+     "5cre3dP9SXj1o5wTq8RJ5kxTAf7XmxSCevg46iViCcvB": true,
+     "iKaMiTv3VQZqtqw8dDd1rhg7csdchDStq2pjfiLUvMC": true,
+     "EPFguhgzwQqkMV67GDAMK7jNSYEprtd3ZFv8SHVGouZP": true,
+     "6Q5pwNGSyPNGcHuBZKtR16GmdV4sFuudMWbZAt4cfHV": true
     }
    }
   },
@@ -236,9 +340,9 @@
       24,
       48
      ],
-     "pools": 1986,
-     "alive": 40,
-     "alive_pct": 2.0
+     "pools": 1807,
+     "alive": 52,
+     "alive_pct": 2.9
     },
     {
      "days": 7,
@@ -246,9 +350,9 @@
       168,
       192
      ],
-     "pools": 79,
+     "pools": 97,
      "alive": 1,
-     "alive_pct": 1.3
+     "alive_pct": 1.0
     },
     {
      "days": 30,
@@ -256,20 +360,20 @@
       720,
       744
      ],
-     "pools": 6,
-     "alive": 0,
-     "alive_pct": 0.0
+     "pools": 4,
+     "alive": 3,
+     "alive_pct": 75.0
     }
    ],
    "onchain_sample": {
     "checked": 5,
     "exist": 5,
     "addresses": {
-     "3eGsnV1ysb36VJprSR5ifPb1r8LjdsQMKQx8WE5NY4bh": true,
-     "7JqBdN7283geKw5KcsqFdxEBK5ppbWN1FGEmPT8HVvGf": true,
-     "DXBp9FWXiz4nNJbndTSAgk39JdMLGz1brk68HrKfspME": true,
-     "BY7L8WZnFPVhsHK3eZXLdkVGHd8nAaC359mskk7dBXJ7": true,
-     "3kKX77CHbNUmj1qXURFC5r2QxZKvBaSSaqX5dTFooYbT": true
+     "8WPg5w4QME1XF3gPUW9qhHDdQ5744X5V6AiuafJVvYgw": true,
+     "7kxmbiTPabdujmnsFgnzCbB1TrLMrRvDLejBTCiYq6oh": true,
+     "RKdCwdFgHxYavA4igL8zuZ2qbrCgHhTQFnsZPSoZZqf": true,
+     "8GqSPRrRXtjzo6RD4WLf8ANcEjNSh3bMFCuBF4UAJXBk": true,
+     "4FX8LYQaMbgevrSQkPLPiwekZWA6P1MSvpqEZfi6PEkE": true
     }
    }
   }
