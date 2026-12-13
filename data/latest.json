@@ -33,13 +33,20 @@
      "listed": 1000,
      "alive": 2,
      "alive_pct": 0.2
+    },
+    "5": {
+     "age_days": 5,
+     "sample": 1000,
+     "listed": 1000,
+     "alive": 6,
+     "alive_pct": 0.6
     }
    },
-   "age_days": 4,
+   "age_days": 5,
    "sample": 1000,
    "listed": 1000,
-   "alive": 2,
-   "alive_pct": 0.2
+   "alive": 6,
+   "alive_pct": 0.6
   },
   {
    "file": "2026-12-08-pump-fun.json",
@@ -73,13 +80,20 @@
      "listed": 1000,
      "alive": 16,
      "alive_pct": 1.6
+    },
+    "5": {
+     "age_days": 5,
+     "sample": 1000,
+     "listed": 1000,
+     "alive": 15,
+     "alive_pct": 1.5
     }
    },
-   "age_days": 4,
+   "age_days": 5,
    "sample": 1000,
    "listed": 1000,
-   "alive": 16,
-   "alive_pct": 1.6
+   "alive": 15,
+   "alive_pct": 1.5
   },
   {
    "file": "2026-12-08-pumpswap.json",
@@ -113,13 +127,20 @@
      "listed": 1000,
      "alive": 45,
      "alive_pct": 4.5
+    },
+    "5": {
+     "age_days": 5,
+     "sample": 1000,
+     "listed": 1000,
+     "alive": 43,
+     "alive_pct": 4.3
     }
    },
-   "age_days": 4,
+   "age_days": 5,
    "sample": 1000,
    "listed": 1000,
-   "alive": 45,
-   "alive_pct": 4.5
+   "alive": 43,
+   "alive_pct": 4.3
   },
   {
    "file": "2026-12-08-raydium-launchlab.json",
@@ -153,13 +174,20 @@
      "listed": 512,
      "alive": 11,
      "alive_pct": 2.1
+    },
+    "5": {
+     "age_days": 5,
+     "sample": 512,
+     "listed": 512,
+     "alive": 6,
+     "alive_pct": 1.2
     }
    },
-   "age_days": 4,
+   "age_days": 5,
    "sample": 512,
    "listed": 512,
-   "alive": 11,
-   "alive_pct": 2.1
+   "alive": 6,
+   "alive_pct": 1.2
   },
   {
    "file": "2026-12-09-meteora-dbc.json",
@@ -186,13 +214,20 @@
      "listed": 1000,
      "alive": 11,
      "alive_pct": 1.1
+    },
+    "4": {
+     "age_days": 4,
+     "sample": 1000,
+     "listed": 1000,
+     "alive": 9,
+     "alive_pct": 0.9
     }
    },
-   "age_days": 3,
+   "age_days": 4,
    "sample": 1000,
    "listed": 1000,
-   "alive": 11,
-   "alive_pct": 1.1
+   "alive": 9,
+   "alive_pct": 0.9
   },
   {
    "file": "2026-12-09-pump-fun.json",
@@ -219,13 +254,20 @@
      "listed": 1000,
      "alive": 30,
      "alive_pct": 3.0
+    },
+    "4": {
+     "age_days": 4,
+     "sample": 1000,
+     "listed": 1000,
+     "alive": 26,
+     "alive_pct": 2.6
     }
    },
-   "age_days": 3,
+   "age_days": 4,
    "sample": 1000,
    "listed": 1000,
-   "alive": 30,
-   "alive_pct": 3.0
+   "alive": 26,
+   "alive_pct": 2.6
   },
   {
    "file": "2026-12-09-pumpswap.json",
@@ -252,13 +294,20 @@
      "listed": 1000,
      "alive": 61,
      "alive_pct": 6.1
+    },
+    "4": {
+     "age_days": 4,
+     "sample": 1000,
+     "listed": 1000,
+     "alive": 57,
+     "alive_pct": 5.7
     }
    },
-   "age_days": 3,
+   "age_days": 4,
    "sample": 1000,
    "listed": 1000,
-   "alive": 61,
-   "alive_pct": 6.1
+   "alive": 57,
+   "alive_pct": 5.7
   },
   {
    "file": "2026-12-09-raydium-launchlab.json",
@@ -285,9 +334,16 @@
      "listed": 426,
      "alive": 3,
      "alive_pct": 0.7
+    },
+    "4": {
+     "age_days": 4,
+     "sample": 426,
+     "listed": 426,
+     "alive": 3,
+     "alive_pct": 0.7
     }
    },
-   "age_days": 3,
+   "age_days": 4,
    "sample": 426,
    "listed": 426,
    "alive": 3,
@@ -311,13 +367,20 @@
      "listed": 1000,
      "alive": 11,
      "alive_pct": 1.1
+    },
+    "3": {
+     "age_days": 3,
+     "sample": 1000,
+     "listed": 1000,
+     "alive": 8,
+     "alive_pct": 0.8
     }
    },
-   "age_days": 2,
+   "age_days": 3,
    "sample": 1000,
    "listed": 1000,
-   "alive": 11,
-   "alive_pct": 1.1
+   "alive": 8,
+   "alive_pct": 0.8
   },
   {
    "file": "2026-12-10-pump-fun.json",
@@ -337,13 +400,20 @@
      "listed": 1000,
      "alive": 38,
      "alive_pct": 3.8
+    },
+    "3": {
+     "age_days": 3,
+     "sample": 1000,
+     "listed": 1000,
+     "alive": 14,
+     "alive_pct": 1.4
     }
    },
-   "age_days": 2,
+   "age_days": 3,
    "sample": 1000,
    "listed": 1000,
-   "alive": 38,
-   "alive_pct": 3.8
+   "alive": 14,
+   "alive_pct": 1.4
   },
   {
    "file": "2026-12-10-pumpswap.json",
@@ -363,13 +433,20 @@
      "listed": 1000,
      "alive": 65,
      "alive_pct": 6.5
+    },
+    "3": {
+     "age_days": 3,
+     "sample": 1000,
+     "listed": 1000,
+     "alive": 52,
+     "alive_pct": 5.2
     }
    },
-   "age_days": 2,
+   "age_days": 3,
    "sample": 1000,
    "listed": 1000,
-   "alive": 65,
-   "alive_pct": 6.5
+   "alive": 52,
+   "alive_pct": 5.2
   },
   {
    "file": "2026-12-10-raydium-launchlab.json",
@@ -389,13 +466,20 @@
      "listed": 474,
      "alive": 5,
      "alive_pct": 1.1
+    },
+    "3": {
+     "age_days": 3,
+     "sample": 474,
+     "listed": 474,
+     "alive": 1,
+     "alive_pct": 0.2
     }
    },
-   "age_days": 2,
+   "age_days": 3,
    "sample": 474,
    "listed": 474,
-   "alive": 5,
-   "alive_pct": 1.1
+   "alive": 1,
+   "alive_pct": 0.2
   },
   {
    "file": "2026-12-11-meteora-dbc.json",
@@ -408,13 +492,20 @@
      "listed": 1000,
      "alive": 13,
      "alive_pct": 1.3
+    },
+    "2": {
+     "age_days": 2,
+     "sample": 1000,
+     "listed": 1000,
+     "alive": 6,
+     "alive_pct": 0.6
     }
    },
-   "age_days": 1,
+   "age_days": 2,
    "sample": 1000,
    "listed": 1000,
-   "alive": 13,
-   "alive_pct": 1.3
+   "alive": 6,
+   "alive_pct": 0.6
   },
   {
    "file": "2026-12-11-pump-fun.json",
@@ -427,13 +518,20 @@
      "listed": 1000,
      "alive": 73,
      "alive_pct": 7.3
+    },
+    "2": {
+     "age_days": 2,
+     "sample": 1000,
+     "listed": 1000,
+     "alive": 27,
+     "alive_pct": 2.7
     }
    },
-   "age_days": 1,
+   "age_days": 2,
    "sample": 1000,
    "listed": 1000,
-   "alive": 73,
-   "alive_pct": 7.3
+   "alive": 27,
+   "alive_pct": 2.7
   },
   {
    "file": "2026-12-11-pumpswap.json",
@@ -446,13 +544,20 @@
      "listed": 1000,
      "alive": 72,
      "alive_pct": 7.2
+    },
+    "2": {
+     "age_days": 2,
+     "sample": 1000,
+     "listed": 1000,
+     "alive": 51,
+     "alive_pct": 5.1
     }
    },
-   "age_days": 1,
+   "age_days": 2,
    "sample": 1000,
    "listed": 1000,
-   "alive": 72,
-   "alive_pct": 7.2
+   "alive": 51,
+   "alive_pct": 5.1
   },
   {
    "file": "2026-12-11-raydium-launchlab.json",
@@ -465,16 +570,99 @@
      "listed": 513,
      "alive": 50,
      "alive_pct": 9.7
+    },
+    "2": {
+     "age_days": 2,
+     "sample": 513,
+     "listed": 513,
+     "alive": 17,
+     "alive_pct": 3.3
+    }
+   },
+   "age_days": 2,
+   "sample": 513,
+   "listed": 513,
+   "alive": 17,
+   "alive_pct": 3.3
+  },
+  {
+   "file": "2026-12-12-meteora-dbc.json",
+   "dex": "meteora-dbc",
+   "created_day": "2026-12-12",
+   "by_age": {
+    "1": {
+     "age_days": 1,
+     "sample": 1000,
+     "listed": 1000,
+     "alive": 15,
+     "alive_pct": 1.5
     }
    },
    "age_days": 1,
-   "sample": 513,
-   "listed": 513,
-   "alive": 50,
-   "alive_pct": 9.7
+   "sample": 1000,
+   "listed": 1000,
+   "alive": 15,
+   "alive_pct": 1.5
+  },
+  {
+   "file": "2026-12-12-pump-fun.json",
+   "dex": "pump-fun",
+   "created_day": "2026-12-12",
+   "by_age": {
+    "1": {
+     "age_days": 1,
+     "sample": 1000,
+     "listed": 1000,
+     "alive": 65,
+     "alive_pct": 6.5
+    }
+   },
+   "age_days": 1,
+   "sample": 1000,
+   "listed": 1000,
+   "alive": 65,
+   "alive_pct": 6.5
+  },
+  {
+   "file": "2026-12-12-pumpswap.json",
+   "dex": "pumpswap",
+   "created_day": "2026-12-12",
+   "by_age": {
+    "1": {
+     "age_days": 1,
+     "sample": 1000,
+     "listed": 1000,
+     "alive": 91,
+     "alive_pct": 9.1
+    }
+   },
+   "age_days": 1,
+   "sample": 1000,
+   "listed": 1000,
+   "alive": 91,
+   "alive_pct": 9.1
+  },
+  {
+   "file": "2026-12-12-raydium-launchlab.json",
+   "dex": "raydium-launchlab",
+   "created_day": "2026-12-12",
+   "by_age": {
+    "1": {
+     "age_days": 1,
+     "sample": 638,
+     "listed": 638,
+     "alive": 46,
+     "alive_pct": 7.2
+    }
+   },
+   "age_days": 1,
+   "sample": 638,
+   "listed": 638,
+   "alive": 46,
+   "alive_pct": 7.2
   }
  ],
- "read_at": "2026-12-12T22:26:39Z",
+ "read_at": "2026-12-13T21:54:20Z",
  "source": "CoinGecko API, /onchain/pools/megafilter",
  "network": "solana",
  "alive_rule": {
@@ -482,8 +670,8 @@
   "h24_volume_usd_min": 1
  },
  "cohort_window_hours": 24,
- "calls": 3803,
- "seconds": 1079.2,
+ "calls": 3947,
+ "seconds": 1021.9,
  "launchpads": [
   {
    "dex": "pump-fun",
@@ -494,9 +682,9 @@
       24,
       48
      ],
-     "pools": 44721,
-     "alive": 3431,
-     "alive_pct": 7.7
+     "pools": 45176,
+     "alive": 2825,
+     "alive_pct": 6.3
     },
     {
      "days": 7,
@@ -504,9 +692,9 @@
       168,
       192
      ],
-     "pools": 5270,
-     "alive": 290,
-     "alive_pct": 5.5
+     "pools": 5095,
+     "alive": 505,
+     "alive_pct": 9.9
     },
     {
      "days": 30,
@@ -514,20 +702,20 @@
       720,
       744
      ],
-     "pools": 304,
-     "alive": 63,
-     "alive_pct": 20.7
+     "pools": 302,
+     "alive": 32,
+     "alive_pct": 10.6
     }
    ],
    "onchain_sample": {
     "checked": 5,
     "exist": 5,
     "addresses": {
-     "GfZ7SJXgGBZb3q5LCQWh2yd8N7ohRE69k9UjtBrpu1Q2": true,
-     "9c7xfvZLV4UdEND9xa189FPL57rC1NtfgbpYSgGVbDZg": true,
-     "FudWrME3mrRwy62yF1cuv62TKrntxE3BbwERJ7Z5nFsH": true,
-     "6HwXU2j2dwjSVtN3qmG1GeZESBb7xD4CiHJanLhGf9y6": true,
-     "5QhE1YqSj9ikYits6AwZoDLvpXRuVKD59nPDNoTGp9xS": true
+     "8zQF6pkYrWMT4Qv9yDLZLvyUmSoYfjr56BT4BmvR3STB": true,
+     "Be9b1UBEouCK9BAAP2LQTByTCHKXv4khfQVEXQad1Aok": true,
+     "GbHyHKxcgEyqXJusVtzV4YsTFHhKeWwigj6mFPgtu2qk": true,
+     "7vUVffBKJ2TPWEo4Lpa89Me3812muniYTWjhpS137cSW": true,
+     "6kboZTq5cgunfgFUykhw6moumLgbDckP7RH5mowXC1ox": true
     }
    }
   },
@@ -540,9 +728,9 @@
       24,
       48
      ],
-     "pools": 3670,
-     "alive": 274,
-     "alive_pct": 7.5
+     "pools": 3827,
+     "alive": 332,
+     "alive_pct": 8.7
     },
     {
      "days": 7,
@@ -550,8 +738,8 @@
       168,
       192
      ],
-     "pools": 904,
-     "alive": 104,
+     "pools": 992,
+     "alive": 114,
      "alive_pct": 11.5
     },
     {
@@ -560,20 +748,20 @@
       720,
       744
      ],
-     "pools": 112,
-     "alive": 36,
-     "alive_pct": 32.1
+     "pools": 126,
+     "alive": 47,
+     "alive_pct": 37.3
     }
    ],
    "onchain_sample": {
     "checked": 5,
     "exist": 5,
     "addresses": {
-     "5PFkHeCxLqS88VCK7Jwj1QuBRcKoKi6beVX9qENZGjSQ": true,
-     "26HJ7eHE6XmnJoiMJFB8JQagNyBq5AoEDQX69prM9zxn": true,
-     "FmVLSaCghuvgsUnisrKu4CKoyuApfwZoBphjNxjkrgSz": true,
-     "HA4y3zxLExwD2AMvNsQuWHMNvg3dxBStDq2sHksp96Ph": true,
-     "J5qGfXTRnyuaofrN4zeVVbSpc6sTbqwRNVRcYtnKYBp8": true
+     "DfzQeVgUKUcftE9HoLdtCR9eKjJD1W1V8Z2H2NY6Y3pp": true,
+     "EW5qN6NmGV8dD91Fe6zevHHTVeGXjSxRpeGke8WVMk2q": true,
+     "4gk2hki4GTEhg9fik8iQDGCCZHLLH8wTPV8r7yc1S3fr": true,
+     "BjupoJu7JKzk3eJjDk3Kb2osuL6egbXu9m1aB3cx9FzS": true,
+     "6cwWLQJtF2KAPhGssKrJ9ekUC5M8kMmsBLkaaxxRpmuH": true
     }
    }
   },
@@ -586,9 +774,9 @@
       24,
       48
      ],
-     "pools": 513,
-     "alive": 50,
-     "alive_pct": 9.7
+     "pools": 638,
+     "alive": 46,
+     "alive_pct": 7.2
     },
     {
      "days": 7,
@@ -596,9 +784,9 @@
       168,
       192
      ],
-     "pools": 47,
-     "alive": 6,
-     "alive_pct": 12.8
+     "pools": 44,
+     "alive": 2,
+     "alive_pct": 4.5
     },
     {
      "days": 30,
@@ -606,20 +794,20 @@
       720,
       744
      ],
-     "pools": 2,
-     "alive": 0,
-     "alive_pct": 0.0
+     "pools": 6,
+     "alive": 1,
+     "alive_pct": 16.7
     }
    ],
    "onchain_sample": {
     "checked": 5,
     "exist": 5,
     "addresses": {
-     "GAuzAxf4pWxGegLrExo4V3FXUgcDqyHqSf4cBxnePyR2": true,
-     "9ii4HaZ9JRv5a6QSnmNXsEiDTzNUneiVqP5LoLua4emY": true,
-     "5THfCve9eKZM2gmKgwJwct7biPhSYrfbrnjbtJwuA8iM": true,
-     "G1MZohQDZAhXVwA2s4xxYhDNVXxx3acstW4Uf7a5Yg95": true,
-     "BHy1V2X8VouQt4F8YpGACEByTmdTMtBy4u4EBtF6WRT3": true
+     "9Eti2qF3CzZa2LsLBB6N9g1dPcdpkV9EgDiWSysXBusC": true,
+     "DtHXB6tpJxBKoXYi9Moa4ybm84kdKNuVP1yBcZFZkGRc": true,
+     "FBoj2MpBZ7NyUYeJJG2kX7j8yJNN75muFpNRBGoNMzUs": true,
+     "ERde7TRxzr9E8bueuD7PrtH6AG3NPtMF53NVwpgcAgEc": true,
+     "7fWA71MzBhXDWrS5UxbP6dJa8f8zmAcJrz4v1EvGqtS1": true
     }
    }
   },
@@ -632,9 +820,9 @@
       24,
       48
      ],
-     "pools": 1716,
-     "alive": 30,
-     "alive_pct": 1.7
+     "pools": 1821,
+     "alive": 26,
+     "alive_pct": 1.4
     },
     {
      "days": 7,
@@ -642,9 +830,9 @@
       168,
       192
      ],
-     "pools": 56,
-     "alive": 1,
-     "alive_pct": 1.8
+     "pools": 65,
+     "alive": 9,
+     "alive_pct": 13.8
     },
     {
      "days": 30,
@@ -652,20 +840,20 @@
       720,
       744
      ],
-     "pools": 3,
+     "pools": 2,
      "alive": 1,
-     "alive_pct": 33.3
+     "alive_pct": 50.0
     }
    ],
    "onchain_sample": {
     "checked": 5,
     "exist": 5,
     "addresses": {
-     "GNy3Rgyq1STJNWgsmkQVzyerYy9rTaCEfjd5gmokkfCy": true,
-     "9kHV5V7Smy6GNPALRSwCBdhuowKQR1mRVxiCzqbpBtTt": true,
-     "BzKX8wE67baudb72TcmGTfe8x6Hb3JZ5yhwTyaN37YZr": true,
-     "EqAAJq4VewSWVCaK2cQxuxzrVBiYMkVScu3Ht8DqJFAb": true,
-     "EuQmSYz1RDemMjCsT2yGWGj56N8bLHAFEBxBozoafHMR": true
+     "21m35CjQtcmBVUzCcFqfV8NRhqtEnTTBcfhhqgQSapn7": true,
+     "6RGqBvRv9Ab1fdKTpvHi1HRYV73nFiow6pkUyQshnGAA": true,
+     "ECUZJoXfQDxn7YdovqxYwvabodYbTpNvAre1NER94LfC": true,
+     "8K4hVzVNyrEoV5HwhwZGJtSZChGhFn5NLPDRhcwuFKZi": true,
+     "GMLK6UKJJiW78Q4Qr6jKxCJ2yNNcLQ9q9DJ5KR38dBaj": true
     }
    }
   }
