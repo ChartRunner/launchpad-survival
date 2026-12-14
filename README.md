@@ -63,4 +63,15 @@ The page reads `data/latest.json`, so it shows the newest run. The screenshots b
 
 ![Phone](docs/screenshot-mobile.png)
 
+## Inside ChartRunner
+
+The same numbers inside [ChartRunner](https://app.chartrunner.xyz)'s radar (switch `launch_survival`, on in production
+since 9 December 2026). Every launch card carries its launchpad's day-1 survival rate; a tap opens the table. Taken on
+14 December 2026 at 20:11 UTC as a guest without login, build `V0.1.0+9a9f513d` (shown in the footer), with the run of
+13 Dec 2026, 21:54 UTC: the same day-1 figures as the page (cohort of 12 Dec 2026). Token names on the cards are whatever was launching then, not picks.
+
+![ChartRunner Radar → Launches: each card carries "PUMP.FUN · 6.5% SURVIVE DAY 1"](docs/inside-chartrunner/a-launch-card-survival-label.jpg)
+
+![ChartRunner: Launchpad survival sheet with day 1, 7 and 30 per launchpad](docs/inside-chartrunner/b-launchpad-survival-sheet.jpg)
+
 Data by CoinGecko API.
