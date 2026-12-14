@@ -41,7 +41,10 @@
   .err { color:var(--warn); }
   a { color:var(--accent); }
   @media (max-width: 820px) {
-    main { grid-template-columns:1fr; padding:28px 16px 40px; }
+    main { grid-template-columns:minmax(0,1fr); padding:28px 16px 40px; }
+    .card { overflow-x:auto; }
+    th, td { padding:10px 10px; }
+    th:first-child, td:first-child { white-space:normal; }
     .bar-row { grid-template-columns:110px minmax(0,1fr) 56px; }
     .opt { display:none; }
   }
