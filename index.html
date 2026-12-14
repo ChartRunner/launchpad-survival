@@ -161,9 +161,14 @@ fetch("data/latest.json", { cache: "no-store" }).then(r => { if (!r.ok) throw ne
     `<tr><td>${name(lp.dex)}</td>${[1, 7, 30].map(n => `<td>${fmt(byDays(lp, n).pools)}</td>`).join("")}</tr>`).join("");
 
   const rule = d.alive_rule || {};
-  const small = rows.filter(f => f.by_age && f.by_age["1"] && f.by_age["1"].sample < 1000).map(f => `${name(f.dex)}: all ${fmt(f.by_age["1"].sample)}`);
+  // Cohorts with fewer than 1,000 pools, named with their launch day: the bars show the newest cohort, the table the
+  // oldest, and a launchpad can have a different count in each.
+  const shownDays = [...new Set([leadDay, oldestDay].filter(Boolean))].sort();
+  const small = followed.filter(f => shownDays.includes(f.created_day) && f.by_age && f.by_age["1"] && f.by_age["1"].sample < 1000)
+    .sort((a, b) => a.created_day.localeCompare(b.created_day))
+    .map(f => `${name(f.dex)}, ${day(f.created_day)}: all ${fmt(f.by_age["1"].sample)}`);
   document.getElementById("meta").innerHTML = `
-    <p>Alive = liquidity ≥ $${fmt(rule.reserve_in_usd_min)} and 24 h volume ≥ $${fmt(rule.h24_volume_usd_min)}. Sample: up to 1,000 pools per launchpad from one ${d.cohort_window_hours}-hour launch window${small.length ? ` (${esc(small.join(", "))})` : ""}, checked again every day via /onchain/networks/solana/pools/multi. Day 7 and Day 30 show the date the value comes.</p>
+    <p>Alive = liquidity ≥ $${fmt(rule.reserve_in_usd_min)} and 24 h volume ≥ $${fmt(rule.h24_volume_usd_min)}. Sample: up to 1,000 pools per launchpad from one ${d.cohort_window_hours}-hour launch window${small.length ? ` (${esc(small.join("; "))})` : ""}, checked again every day via /onchain/networks/solana/pools/multi. Day 7 and Day 30 show the date the value comes.</p>
     <p>On-chain: up to 5 alive pools per launchpad checked to exist on Solana (getAccountInfo). Read ${esc(d.read_at.replace("T", " ").replace("Z", " UTC"))}, ${fmt(d.calls)} API calls.</p>
     <p>Data provided by <a href="https://www.coingecko.com/en/api" rel="noopener">CoinGecko API</a>.</p>`;
 }).catch(e => {
