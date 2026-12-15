@@ -63,6 +63,18 @@ The page reads `data/latest.json`, so it shows the newest run. The screenshots b
 
 ![Phone](docs/screenshot-mobile.png)
 
+## Limits
+
+- **Young data.** The first cohorts were drawn on 8 December 2026, so Day 7 and Day 30 fill in only as those cohorts
+  reach that age; until then the page shows the date instead of a number.
+- **A sample, not every pool.** Up to 1,000 pools per launchpad and day, drawn with a fixed seed. Raydium LaunchLab
+  often launches fewer, so its sample is all of them and smaller.
+- **One simple rule for "alive".** Liquidity ≥ $1,000 and 24 h volume ≥ $1 (`config.json`). A pool with enough liquidity
+  and a single small trade in 24 h counts as alive.
+- **CoinGecko's view only.** Pools and values are what CoinGecko's on-chain API returns; a pool it never indexed is not
+  in the sample.
+- **Solana only**, four launchpads: Pump.fun, PumpSwap, Raydium LaunchLab, Meteora DBC. Not a recommendation.
+
 ## Inside ChartRunner
 
 The same numbers inside [ChartRunner](https://app.chartrunner.xyz)'s radar (switch `launch_survival`, on in production
