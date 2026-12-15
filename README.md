@@ -9,7 +9,7 @@ Built for the Superteam × CoinGecko **Long Tail** hackathon, track _Analytics, 
 9 December 2026.
 
 - Live page: https://launchpad-survival-ashy.vercel.app
-- Demo video: `[link]`
+- Demo video: https://www.youtube.com/watch?v=P5IVj0hUx6s
 
 ## Setup
 
