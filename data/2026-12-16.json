@@ -1122,7 +1122,7 @@
    "alive_pct": 9.4
   }
  ],
- "read_at": "2026-12-16T02:27:47Z",
+ "read_at": "2026-12-16T17:23:10Z",
  "source": "CoinGecko API, /onchain/pools/megafilter",
  "network": "solana",
  "alive_rule": {
@@ -1130,8 +1130,8 @@
   "h24_volume_usd_min": 1
  },
  "cohort_window_hours": 24,
- "calls": 4320,
- "seconds": 1294.0,
+ "calls": 3701,
+ "seconds": 960.9,
  "launchpads": [
   {
    "dex": "pump-fun",
@@ -1142,9 +1142,9 @@
       24,
       48
      ],
-     "pools": 46076,
-     "alive": 2903,
-     "alive_pct": 6.3
+     "pools": 49907,
+     "alive": 4160,
+     "alive_pct": 8.3
     },
     {
      "days": 7,
@@ -1152,9 +1152,9 @@
       168,
       192
      ],
-     "pools": 5401,
-     "alive": 475,
-     "alive_pct": 8.8
+     "pools": 5511,
+     "alive": 194,
+     "alive_pct": 3.5
     },
     {
      "days": 30,
@@ -1162,20 +1162,20 @@
       720,
       744
      ],
-     "pools": 311,
-     "alive": 57,
-     "alive_pct": 18.3
+     "pools": 296,
+     "alive": 47,
+     "alive_pct": 15.9
     }
    ],
    "onchain_sample": {
     "checked": 5,
     "exist": 5,
     "addresses": {
-     "DUfRYZNGLneDstWndojVm1jtWjEdgaeGLt7aHnbsuZTq": true,
-     "5iiQ9qYTWY4Buoi44gfxrstg9XYrRYASjCM4sb24UMRS": true,
-     "ArXPbU82pDYYavm9yqiVPZwBD3ZHUx5g3PsvLMR1uYeP": true,
-     "61HDQCtJ7husVEMJ9QUbWGMFwgQviu84HXqDP2PZocwk": true,
-     "BW6Vr4mBkd79PPBxH6KTXJJtAT2RKfbXiSYhozQsrnbp": true
+     "5YwL4rdiLQTyX97gS6PL4mosEWfnguKGmzLLnFpNXdjg": true,
+     "8zAvj2uez8zp74T6avVB8EbAmuoT2JcerT6oisWcppcC": true,
+     "6v66WK8AX8Uxsu9payoxUMi8JK4etEvFBe6iU6X3UA5z": true,
+     "9bKYWP8z5Z7GAAstB9z3bdiTBwo8qGBXDGPotR3xUpj8": true,
+     "A45HQNrQ6zrTqvzmxkjtektiZPy52dEPLVDdkRKvKmst": true
     }
    }
   },
@@ -1188,9 +1188,9 @@
       24,
       48
      ],
-     "pools": 3643,
-     "alive": 297,
-     "alive_pct": 8.2
+     "pools": 3621,
+     "alive": 268,
+     "alive_pct": 7.4
     },
     {
      "days": 7,
@@ -1198,9 +1198,9 @@
       168,
       192
      ],
-     "pools": 1994,
-     "alive": 88,
-     "alive_pct": 4.4
+     "pools": 2012,
+     "alive": 101,
+     "alive_pct": 5.0
     },
     {
      "days": 30,
@@ -1208,20 +1208,20 @@
       720,
       744
      ],
-     "pools": 146,
-     "alive": 54,
-     "alive_pct": 37.0
+     "pools": 128,
+     "alive": 50,
+     "alive_pct": 39.1
     }
    ],
    "onchain_sample": {
     "checked": 5,
     "exist": 5,
     "addresses": {
-     "7FJfG9mMtJxK651BTZ9HM3tCxfZmpdqvWU7aZWV1hbQP": true,
-     "2dAtnAPpQJEa3gEJ7oM5g1L8QpkbDMVmnGAXxWcJZwaX": true,
-     "GovuBsT916LgibGFTqQUPXHbBmReRTcYK8Umcdo9ERKs": true,
-     "746sTjXzitZQ6EVwiGCfJwud2TnV3rX4fewi3jSqVyfK": true,
-     "9AxqGpmhMVNkXdDo5PjtSRtjzpDMoU6UthBCxGu9ZRiC": true
+     "FCSPwyA6obCtNby85qQpTtMSF5FPppAspSoqSYPLsMHi": true,
+     "HTLPZZEJDnoyk1cRgjxGVWe94HegkM7PY4DvFva1hM4p": true,
+     "5y1mNrPtspG7GaTCZP86qAF7w5LhphGtP3ND6zE6K8L": true,
+     "3RUDZR5jWg33qZA26JekYpWYgQUmZw6RWhNApedK7Q9u": true,
+     "7m9SMaDVnCPQT1rfKD9wSjrBPvDwhbxvw12ihCVPnVx1": true
     }
    }
   },
@@ -1234,9 +1234,9 @@
       24,
       48
      ],
-     "pools": 594,
-     "alive": 56,
-     "alive_pct": 9.4
+     "pools": 728,
+     "alive": 52,
+     "alive_pct": 7.1
     },
     {
      "days": 7,
@@ -1244,55 +1244,9 @@
       168,
       192
      ],
-     "pools": 94,
-     "alive": 7,
-     "alive_pct": 7.4
-    },
-    {
-     "days": 30,
-     "created_hours_ago": [
-      720,
-      744
-     ],
-     "pools": 2,
-     "alive": 1,
-     "alive_pct": 50.0
-    }
-   ],
-   "onchain_sample": {
-    "checked": 5,
-    "exist": 5,
-    "addresses": {
-     "2i14VQYvVZnHZz5G3cEwPvdKf4EBecNS6MFVdD4S7qzs": true,
-     "8hbCKaVW4CgXtUDCzVfsr9KAPgVNwCdCpRet1dbg1Xjq": true,
-     "HAwgKot78TJgtvjZpAiVMshbRjmr8L99ey8U8pzqKnAY": true,
-     "2Y3bfaksaNPiicgXMQEPPr1mhVtEF8b3sMtiKYHikExY": true,
-     "3WkMNHXt98t3JUXfuVFndrKYjtj6DkBeJoL6KZQn3whv": true
-    }
-   }
-  },
-  {
-   "dex": "meteora-dbc",
-   "cohorts": [
-    {
-     "days": 1,
-     "created_hours_ago": [
-      24,
-      48
-     ],
-     "pools": 1631,
-     "alive": 70,
-     "alive_pct": 4.3
-    },
-    {
-     "days": 7,
-     "created_hours_ago": [
-      168,
-      192
-     ],
-     "pools": 94,
-     "alive": 14,
-     "alive_pct": 14.9
+     "pools": 46,
+     "alive": 3,
+     "alive_pct": 6.5
     },
     {
      "days": 30,
@@ -1309,11 +1263,57 @@
     "checked": 5,
     "exist": 5,
     "addresses": {
-     "5uWHRiUuUZ6E35cTpMAugKjqrVcThvvG9Xe2NQQBKhgP": true,
-     "7WCpMRAzBuiXoeDoBydxzXWKywWRm4GY5Q39B63in3up": true,
-     "8AcADT4TgZuDsp7fKBkFGZGgEQpG3bpAXNcA45ngTMyj": true,
-     "HDebVBknPAGapUi61DqYiAm87pL9FEUSidAaVTTveW6q": true,
-     "CHruE5BagNvSN4ykwHy7G87UxyY26h48HBZ4SWHENDdv": true
+     "9WJpWpt8unoT9LjpwGTjXwzBmy22AYEtfzHJfvU19oHr": true,
+     "5K1i43Pyw5fBeKKUnoFZzThFJaJx9JE6Bp7dzsePfSjV": true,
+     "Huwgx6paTZUpHPS934U5v7AGU2zr9e6nyFRN4hraCV5Z": true,
+     "DiMYZDHVKYFZsB8Dr6bobTh6MCXDeULGy4VQXemsemHm": true,
+     "8G5zv3kDN6BAFYDDAeVUeukMMUYB75SfmEjFgATJV3mo": true
+    }
+   }
+  },
+  {
+   "dex": "meteora-dbc",
+   "cohorts": [
+    {
+     "days": 1,
+     "created_hours_ago": [
+      24,
+      48
+     ],
+     "pools": 1801,
+     "alive": 50,
+     "alive_pct": 2.8
+    },
+    {
+     "days": 7,
+     "created_hours_ago": [
+      168,
+      192
+     ],
+     "pools": 80,
+     "alive": 4,
+     "alive_pct": 5.0
+    },
+    {
+     "days": 30,
+     "created_hours_ago": [
+      720,
+      744
+     ],
+     "pools": 4,
+     "alive": 1,
+     "alive_pct": 25.0
+    }
+   ],
+   "onchain_sample": {
+    "checked": 5,
+    "exist": 5,
+    "addresses": {
+     "Bs5Ba8s2LNX7Ma32r6ky4Vafbwqf1oDL119H4QNDUxYv": true,
+     "2qDj3ogEbKb94wcrWk93DbUQVQxFGBAmuuwZQ2grGS8g": true,
+     "2PSBV8bPeR2JxkgKNQH2eF5ELyTLFT2cgehQVUXoLQJG": true,
+     "9rfHvuucE7ziDA6mLexNZZhvF1MXz8kdkkSCEERXESNd": true,
+     "71wyM8ze3hhZB47fTMRLxNKFca35d8tjD7EkySoChmyn": true
     }
    }
   }
