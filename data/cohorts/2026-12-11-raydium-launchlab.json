@@ -550,6 +550,13 @@
    "listed": 513,
    "alive": 5,
    "alive_pct": 1.0
+  },
+  "2026-12-17": {
+   "age_days": 6,
+   "sample": 513,
+   "listed": 513,
+   "alive": 4,
+   "alive_pct": 0.8
   }
  }
 }

@@ -668,6 +668,13 @@
    "listed": 638,
    "alive": 13,
    "alive_pct": 2.0
+  },
+  "2026-12-17": {
+   "age_days": 5,
+   "sample": 638,
+   "listed": 638,
+   "alive": 5,
+   "alive_pct": 0.8
   }
  }
 }
