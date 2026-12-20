@@ -75,9 +75,16 @@
      "listed": 1000,
      "alive": 3,
      "alive_pct": 0.3
+    },
+    "12": {
+     "age_days": 12,
+     "sample": 1000,
+     "listed": 1000,
+     "alive": 3,
+     "alive_pct": 0.3
     }
    },
-   "age_days": 11,
+   "age_days": 12,
    "sample": 1000,
    "listed": 1000,
    "alive": 3,
@@ -157,9 +164,16 @@
      "listed": 1000,
      "alive": 10,
      "alive_pct": 1.0
+    },
+    "12": {
+     "age_days": 12,
+     "sample": 1000,
+     "listed": 1000,
+     "alive": 10,
+     "alive_pct": 1.0
     }
    },
-   "age_days": 11,
+   "age_days": 12,
    "sample": 1000,
    "listed": 1000,
    "alive": 10,
@@ -239,13 +253,20 @@
      "listed": 1000,
      "alive": 30,
      "alive_pct": 3.0
+    },
+    "12": {
+     "age_days": 12,
+     "sample": 1000,
+     "listed": 1000,
+     "alive": 22,
+     "alive_pct": 2.2
     }
    },
-   "age_days": 11,
+   "age_days": 12,
    "sample": 1000,
    "listed": 1000,
-   "alive": 30,
-   "alive_pct": 3.0
+   "alive": 22,
+   "alive_pct": 2.2
   },
   {
    "file": "2026-12-08-raydium-launchlab.json",
@@ -321,13 +342,20 @@
      "listed": 512,
      "alive": 6,
      "alive_pct": 1.2
+    },
+    "12": {
+     "age_days": 12,
+     "sample": 512,
+     "listed": 512,
+     "alive": 5,
+     "alive_pct": 1.0
     }
    },
-   "age_days": 11,
+   "age_days": 12,
    "sample": 512,
    "listed": 512,
-   "alive": 6,
-   "alive_pct": 1.2
+   "alive": 5,
+   "alive_pct": 1.0
   },
   {
    "file": "2026-12-09-meteora-dbc.json",
@@ -396,13 +424,20 @@
      "listed": 1000,
      "alive": 7,
      "alive_pct": 0.7
+    },
+    "11": {
+     "age_days": 11,
+     "sample": 1000,
+     "listed": 1000,
+     "alive": 5,
+     "alive_pct": 0.5
     }
    },
-   "age_days": 10,
+   "age_days": 11,
    "sample": 1000,
    "listed": 1000,
-   "alive": 7,
-   "alive_pct": 0.7
+   "alive": 5,
+   "alive_pct": 0.5
   },
   {
    "file": "2026-12-09-pump-fun.json",
@@ -471,13 +506,20 @@
      "listed": 1000,
      "alive": 17,
      "alive_pct": 1.7
+    },
+    "11": {
+     "age_days": 11,
+     "sample": 1000,
+     "listed": 1000,
+     "alive": 18,
+     "alive_pct": 1.8
     }
    },
-   "age_days": 10,
+   "age_days": 11,
    "sample": 1000,
    "listed": 1000,
-   "alive": 17,
-   "alive_pct": 1.7
+   "alive": 18,
+   "alive_pct": 1.8
   },
   {
    "file": "2026-12-09-pumpswap.json",
@@ -546,13 +588,20 @@
      "listed": 1000,
      "alive": 37,
      "alive_pct": 3.7
+    },
+    "11": {
+     "age_days": 11,
+     "sample": 1000,
+     "listed": 1000,
+     "alive": 28,
+     "alive_pct": 2.8
     }
    },
-   "age_days": 10,
+   "age_days": 11,
    "sample": 1000,
    "listed": 1000,
-   "alive": 37,
-   "alive_pct": 3.7
+   "alive": 28,
+   "alive_pct": 2.8
   },
   {
    "file": "2026-12-09-raydium-launchlab.json",
@@ -621,13 +670,20 @@
      "listed": 426,
      "alive": 2,
      "alive_pct": 0.5
+    },
+    "11": {
+     "age_days": 11,
+     "sample": 426,
+     "listed": 426,
+     "alive": 1,
+     "alive_pct": 0.2
     }
    },
-   "age_days": 10,
+   "age_days": 11,
    "sample": 426,
    "listed": 426,
-   "alive": 2,
-   "alive_pct": 0.5
+   "alive": 1,
+   "alive_pct": 0.2
   },
   {
    "file": "2026-12-10-meteora-dbc.json",
@@ -689,13 +745,20 @@
      "listed": 1000,
      "alive": 2,
      "alive_pct": 0.2
+    },
+    "10": {
+     "age_days": 10,
+     "sample": 1000,
+     "listed": 1000,
+     "alive": 3,
+     "alive_pct": 0.3
     }
    },
-   "age_days": 9,
+   "age_days": 10,
    "sample": 1000,
    "listed": 1000,
-   "alive": 2,
-   "alive_pct": 0.2
+   "alive": 3,
+   "alive_pct": 0.3
   },
   {
    "file": "2026-12-10-pump-fun.json",
@@ -757,13 +820,20 @@
      "listed": 1000,
      "alive": 7,
      "alive_pct": 0.7
+    },
+    "10": {
+     "age_days": 10,
+     "sample": 1000,
+     "listed": 1000,
+     "alive": 6,
+     "alive_pct": 0.6
     }
    },
-   "age_days": 9,
+   "age_days": 10,
    "sample": 1000,
    "listed": 1000,
-   "alive": 7,
-   "alive_pct": 0.7
+   "alive": 6,
+   "alive_pct": 0.6
   },
   {
    "file": "2026-12-10-pumpswap.json",
@@ -825,13 +895,20 @@
      "listed": 1000,
      "alive": 33,
      "alive_pct": 3.3
+    },
+    "10": {
+     "age_days": 10,
+     "sample": 1000,
+     "listed": 1000,
+     "alive": 19,
+     "alive_pct": 1.9
     }
    },
-   "age_days": 9,
+   "age_days": 10,
    "sample": 1000,
    "listed": 1000,
-   "alive": 33,
-   "alive_pct": 3.3
+   "alive": 19,
+   "alive_pct": 1.9
   },
   {
    "file": "2026-12-10-raydium-launchlab.json",
@@ -893,9 +970,16 @@
      "listed": 474,
      "alive": 1,
      "alive_pct": 0.2
+    },
+    "10": {
+     "age_days": 10,
+     "sample": 474,
+     "listed": 474,
+     "alive": 1,
+     "alive_pct": 0.2
     }
    },
-   "age_days": 9,
+   "age_days": 10,
    "sample": 474,
    "listed": 474,
    "alive": 1,
@@ -954,13 +1038,20 @@
      "listed": 1000,
      "alive": 5,
      "alive_pct": 0.5
+    },
+    "9": {
+     "age_days": 9,
+     "sample": 1000,
+     "listed": 1000,
+     "alive": 4,
+     "alive_pct": 0.4
     }
    },
-   "age_days": 8,
+   "age_days": 9,
    "sample": 1000,
    "listed": 1000,
-   "alive": 5,
-   "alive_pct": 0.5
+   "alive": 4,
+   "alive_pct": 0.4
   },
   {
    "file": "2026-12-11-pump-fun.json",
@@ -1015,9 +1106,16 @@
      "listed": 1000,
      "alive": 1,
      "alive_pct": 0.1
+    },
+    "9": {
+     "age_days": 9,
+     "sample": 1000,
+     "listed": 1000,
+     "alive": 1,
+     "alive_pct": 0.1
     }
    },
-   "age_days": 8,
+   "age_days": 9,
    "sample": 1000,
    "listed": 1000,
    "alive": 1,
@@ -1076,13 +1174,20 @@
      "listed": 1000,
      "alive": 30,
      "alive_pct": 3.0
+    },
+    "9": {
+     "age_days": 9,
+     "sample": 1000,
+     "listed": 1000,
+     "alive": 23,
+     "alive_pct": 2.3
     }
    },
-   "age_days": 8,
+   "age_days": 9,
    "sample": 1000,
    "listed": 1000,
-   "alive": 30,
-   "alive_pct": 3.0
+   "alive": 23,
+   "alive_pct": 2.3
   },
   {
    "file": "2026-12-11-raydium-launchlab.json",
@@ -1137,13 +1242,20 @@
      "listed": 513,
      "alive": 4,
      "alive_pct": 0.8
+    },
+    "9": {
+     "age_days": 9,
+     "sample": 513,
+     "listed": 513,
+     "alive": 3,
+     "alive_pct": 0.6
     }
    },
-   "age_days": 8,
+   "age_days": 9,
    "sample": 513,
    "listed": 513,
-   "alive": 4,
-   "alive_pct": 0.8
+   "alive": 3,
+   "alive_pct": 0.6
   },
   {
    "file": "2026-12-12-meteora-dbc.json",
@@ -1191,13 +1303,20 @@
      "listed": 1000,
      "alive": 1,
      "alive_pct": 0.1
+    },
+    "8": {
+     "age_days": 8,
+     "sample": 1000,
+     "listed": 1000,
+     "alive": 2,
+     "alive_pct": 0.2
     }
    },
-   "age_days": 7,
+   "age_days": 8,
    "sample": 1000,
    "listed": 1000,
-   "alive": 1,
-   "alive_pct": 0.1
+   "alive": 2,
+   "alive_pct": 0.2
   },
   {
    "file": "2026-12-12-pump-fun.json",
@@ -1245,13 +1364,20 @@
      "listed": 1000,
      "alive": 3,
      "alive_pct": 0.3
+    },
+    "8": {
+     "age_days": 8,
+     "sample": 1000,
+     "listed": 1000,
+     "alive": 5,
+     "alive_pct": 0.5
     }
    },
-   "age_days": 7,
+   "age_days": 8,
    "sample": 1000,
    "listed": 1000,
-   "alive": 3,
-   "alive_pct": 0.3
+   "alive": 5,
+   "alive_pct": 0.5
   },
   {
    "file": "2026-12-12-pumpswap.json",
@@ -1299,13 +1425,20 @@
      "listed": 1000,
      "alive": 41,
      "alive_pct": 4.1
+    },
+    "8": {
+     "age_days": 8,
+     "sample": 1000,
+     "listed": 1000,
+     "alive": 40,
+     "alive_pct": 4.0
     }
    },
-   "age_days": 7,
+   "age_days": 8,
    "sample": 1000,
    "listed": 1000,
-   "alive": 41,
-   "alive_pct": 4.1
+   "alive": 40,
+   "alive_pct": 4.0
   },
   {
    "file": "2026-12-12-raydium-launchlab.json",
@@ -1353,13 +1486,20 @@
      "listed": 638,
      "alive": 3,
      "alive_pct": 0.5
+    },
+    "8": {
+     "age_days": 8,
+     "sample": 638,
+     "listed": 638,
+     "alive": 2,
+     "alive_pct": 0.3
     }
    },
-   "age_days": 7,
+   "age_days": 8,
    "sample": 638,
    "listed": 638,
-   "alive": 3,
-   "alive_pct": 0.5
+   "alive": 2,
+   "alive_pct": 0.3
   },
   {
    "file": "2026-12-14-meteora-dbc.json",
@@ -1400,13 +1540,20 @@
      "listed": 1000,
      "alive": 2,
      "alive_pct": 0.2
+    },
+    "6": {
+     "age_days": 6,
+     "sample": 1000,
+     "listed": 1000,
+     "alive": 1,
+     "alive_pct": 0.1
     }
    },
-   "age_days": 5,
+   "age_days": 6,
    "sample": 1000,
    "listed": 1000,
-   "alive": 2,
-   "alive_pct": 0.2
+   "alive": 1,
+   "alive_pct": 0.1
   },
   {
    "file": "2026-12-14-pump-fun.json",
@@ -1447,13 +1594,20 @@
      "listed": 1000,
      "alive": 3,
      "alive_pct": 0.3
+    },
+    "6": {
+     "age_days": 6,
+     "sample": 1000,
+     "listed": 1000,
+     "alive": 2,
+     "alive_pct": 0.2
     }
    },
-   "age_days": 5,
+   "age_days": 6,
    "sample": 1000,
    "listed": 1000,
-   "alive": 3,
-   "alive_pct": 0.3
+   "alive": 2,
+   "alive_pct": 0.2
   },
   {
    "file": "2026-12-14-pumpswap.json",
@@ -1494,13 +1648,20 @@
      "listed": 1000,
      "alive": 37,
      "alive_pct": 3.7
+    },
+    "6": {
+     "age_days": 6,
+     "sample": 1000,
+     "listed": 1000,
+     "alive": 34,
+     "alive_pct": 3.4
     }
    },
-   "age_days": 5,
+   "age_days": 6,
    "sample": 1000,
    "listed": 1000,
-   "alive": 37,
-   "alive_pct": 3.7
+   "alive": 34,
+   "alive_pct": 3.4
   },
   {
    "file": "2026-12-14-raydium-launchlab.json",
@@ -1541,13 +1702,20 @@
      "listed": 723,
      "alive": 6,
      "alive_pct": 0.8
+    },
+    "6": {
+     "age_days": 6,
+     "sample": 723,
+     "listed": 723,
+     "alive": 4,
+     "alive_pct": 0.6
     }
    },
-   "age_days": 5,
+   "age_days": 6,
    "sample": 723,
    "listed": 723,
-   "alive": 6,
-   "alive_pct": 0.8
+   "alive": 4,
+   "alive_pct": 0.6
   },
   {
    "file": "2026-12-15-meteora-dbc.json",
@@ -1581,13 +1749,20 @@
      "listed": 1000,
      "alive": 13,
      "alive_pct": 1.3
+    },
+    "5": {
+     "age_days": 5,
+     "sample": 1000,
+     "listed": 1000,
+     "alive": 11,
+     "alive_pct": 1.1
     }
    },
-   "age_days": 4,
+   "age_days": 5,
    "sample": 1000,
    "listed": 1000,
-   "alive": 13,
-   "alive_pct": 1.3
+   "alive": 11,
+   "alive_pct": 1.1
   },
   {
    "file": "2026-12-15-pump-fun.json",
@@ -1621,13 +1796,20 @@
      "listed": 1000,
      "alive": 6,
      "alive_pct": 0.6
+    },
+    "5": {
+     "age_days": 5,
+     "sample": 1000,
+     "listed": 1000,
+     "alive": 4,
+     "alive_pct": 0.4
     }
    },
-   "age_days": 4,
+   "age_days": 5,
    "sample": 1000,
    "listed": 1000,
-   "alive": 6,
-   "alive_pct": 0.6
+   "alive": 4,
+   "alive_pct": 0.4
   },
   {
    "file": "2026-12-15-pumpswap.json",
@@ -1661,13 +1843,20 @@
      "listed": 1000,
      "alive": 29,
      "alive_pct": 2.9
+    },
+    "5": {
+     "age_days": 5,
+     "sample": 1000,
+     "listed": 1000,
+     "alive": 25,
+     "alive_pct": 2.5
     }
    },
-   "age_days": 4,
+   "age_days": 5,
    "sample": 1000,
    "listed": 1000,
-   "alive": 29,
-   "alive_pct": 2.9
+   "alive": 25,
+   "alive_pct": 2.5
   },
   {
    "file": "2026-12-15-raydium-launchlab.json",
@@ -1701,9 +1890,16 @@
      "listed": 594,
      "alive": 7,
      "alive_pct": 1.2
+    },
+    "5": {
+     "age_days": 5,
+     "sample": 594,
+     "listed": 594,
+     "alive": 7,
+     "alive_pct": 1.2
     }
    },
-   "age_days": 4,
+   "age_days": 5,
    "sample": 594,
    "listed": 594,
    "alive": 7,
@@ -1734,13 +1930,20 @@
      "listed": 1000,
      "alive": 10,
      "alive_pct": 1.0
+    },
+    "4": {
+     "age_days": 4,
+     "sample": 1000,
+     "listed": 1000,
+     "alive": 4,
+     "alive_pct": 0.4
     }
    },
-   "age_days": 3,
+   "age_days": 4,
    "sample": 1000,
    "listed": 1000,
-   "alive": 10,
-   "alive_pct": 1.0
+   "alive": 4,
+   "alive_pct": 0.4
   },
   {
    "file": "2026-12-16-pump-fun.json",
@@ -1767,9 +1970,16 @@
      "listed": 1000,
      "alive": 9,
      "alive_pct": 0.9
+    },
+    "4": {
+     "age_days": 4,
+     "sample": 1000,
+     "listed": 1000,
+     "alive": 9,
+     "alive_pct": 0.9
     }
    },
-   "age_days": 3,
+   "age_days": 4,
    "sample": 1000,
    "listed": 1000,
    "alive": 9,
@@ -1800,13 +2010,20 @@
      "listed": 1000,
      "alive": 58,
      "alive_pct": 5.8
+    },
+    "4": {
+     "age_days": 4,
+     "sample": 1000,
+     "listed": 1000,
+     "alive": 44,
+     "alive_pct": 4.4
     }
    },
-   "age_days": 3,
+   "age_days": 4,
    "sample": 1000,
    "listed": 1000,
-   "alive": 58,
-   "alive_pct": 5.8
+   "alive": 44,
+   "alive_pct": 4.4
   },
   {
    "file": "2026-12-16-raydium-launchlab.json",
@@ -1833,13 +2050,20 @@
      "listed": 744,
      "alive": 15,
      "alive_pct": 2.0
+    },
+    "4": {
+     "age_days": 4,
+     "sample": 744,
+     "listed": 744,
+     "alive": 11,
+     "alive_pct": 1.5
     }
    },
-   "age_days": 3,
+   "age_days": 4,
    "sample": 744,
    "listed": 744,
-   "alive": 15,
-   "alive_pct": 2.0
+   "alive": 11,
+   "alive_pct": 1.5
   },
   {
    "file": "2026-12-17-meteora-dbc.json",
@@ -1859,13 +2083,20 @@
      "listed": 1000,
      "alive": 12,
      "alive_pct": 1.2
+    },
+    "3": {
+     "age_days": 3,
+     "sample": 1000,
+     "listed": 1000,
+     "alive": 9,
+     "alive_pct": 0.9
     }
    },
-   "age_days": 2,
+   "age_days": 3,
    "sample": 1000,
    "listed": 1000,
-   "alive": 12,
-   "alive_pct": 1.2
+   "alive": 9,
+   "alive_pct": 0.9
   },
   {
    "file": "2026-12-17-pump-fun.json",
@@ -1885,13 +2116,20 @@
      "listed": 1000,
      "alive": 16,
      "alive_pct": 1.6
+    },
+    "3": {
+     "age_days": 3,
+     "sample": 1000,
+     "listed": 1000,
+     "alive": 17,
+     "alive_pct": 1.7
     }
    },
-   "age_days": 2,
+   "age_days": 3,
    "sample": 1000,
    "listed": 1000,
-   "alive": 16,
-   "alive_pct": 1.6
+   "alive": 17,
+   "alive_pct": 1.7
   },
   {
    "file": "2026-12-17-pumpswap.json",
@@ -1911,13 +2149,20 @@
      "listed": 1000,
      "alive": 72,
      "alive_pct": 7.2
+    },
+    "3": {
+     "age_days": 3,
+     "sample": 1000,
+     "listed": 1000,
+     "alive": 52,
+     "alive_pct": 5.2
     }
    },
-   "age_days": 2,
+   "age_days": 3,
    "sample": 1000,
    "listed": 1000,
-   "alive": 72,
-   "alive_pct": 7.2
+   "alive": 52,
+   "alive_pct": 5.2
   },
   {
    "file": "2026-12-17-raydium-launchlab.json",
@@ -1937,18 +2182,129 @@
      "listed": 853,
      "alive": 33,
      "alive_pct": 3.9
+    },
+    "3": {
+     "age_days": 3,
+     "sample": 853,
+     "listed": 853,
+     "alive": 16,
+     "alive_pct": 1.9
     }
    },
-   "age_days": 2,
+   "age_days": 3,
    "sample": 853,
    "listed": 853,
-   "alive": 33,
-   "alive_pct": 3.9
+   "alive": 16,
+   "alive_pct": 1.9
   },
   {
    "file": "2026-12-18-meteora-dbc.json",
    "dex": "meteora-dbc",
    "created_day": "2026-12-18",
+   "by_age": {
+    "1": {
+     "age_days": 1,
+     "sample": 1000,
+     "listed": 1000,
+     "alive": 14,
+     "alive_pct": 1.4
+    },
+    "2": {
+     "age_days": 2,
+     "sample": 1000,
+     "listed": 1000,
+     "alive": 4,
+     "alive_pct": 0.4
+    }
+   },
+   "age_days": 2,
+   "sample": 1000,
+   "listed": 1000,
+   "alive": 4,
+   "alive_pct": 0.4
+  },
+  {
+   "file": "2026-12-18-pump-fun.json",
+   "dex": "pump-fun",
+   "created_day": "2026-12-18",
+   "by_age": {
+    "1": {
+     "age_days": 1,
+     "sample": 1000,
+     "listed": 1000,
+     "alive": 57,
+     "alive_pct": 5.7
+    },
+    "2": {
+     "age_days": 2,
+     "sample": 1000,
+     "listed": 1000,
+     "alive": 18,
+     "alive_pct": 1.8
+    }
+   },
+   "age_days": 2,
+   "sample": 1000,
+   "listed": 1000,
+   "alive": 18,
+   "alive_pct": 1.8
+  },
+  {
+   "file": "2026-12-18-pumpswap.json",
+   "dex": "pumpswap",
+   "created_day": "2026-12-18",
+   "by_age": {
+    "1": {
+     "age_days": 1,
+     "sample": 1000,
+     "listed": 1000,
+     "alive": 92,
+     "alive_pct": 9.2
+    },
+    "2": {
+     "age_days": 2,
+     "sample": 1000,
+     "listed": 1000,
+     "alive": 69,
+     "alive_pct": 6.9
+    }
+   },
+   "age_days": 2,
+   "sample": 1000,
+   "listed": 1000,
+   "alive": 69,
+   "alive_pct": 6.9
+  },
+  {
+   "file": "2026-12-18-raydium-launchlab.json",
+   "dex": "raydium-launchlab",
+   "created_day": "2026-12-18",
+   "by_age": {
+    "1": {
+     "age_days": 1,
+     "sample": 679,
+     "listed": 679,
+     "alive": 49,
+     "alive_pct": 7.2
+    },
+    "2": {
+     "age_days": 2,
+     "sample": 679,
+     "listed": 679,
+     "alive": 29,
+     "alive_pct": 4.3
+    }
+   },
+   "age_days": 2,
+   "sample": 679,
+   "listed": 679,
+   "alive": 29,
+   "alive_pct": 4.3
+  },
+  {
+   "file": "2026-12-19-meteora-dbc.json",
+   "dex": "meteora-dbc",
+   "created_day": "2026-12-19",
    "by_age": {
     "1": {
      "age_days": 1,
@@ -1965,64 +2321,64 @@
    "alive_pct": 1.4
   },
   {
-   "file": "2026-12-18-pump-fun.json",
+   "file": "2026-12-19-pump-fun.json",
    "dex": "pump-fun",
-   "created_day": "2026-12-18",
+   "created_day": "2026-12-19",
    "by_age": {
     "1": {
      "age_days": 1,
      "sample": 1000,
      "listed": 1000,
-     "alive": 57,
-     "alive_pct": 5.7
+     "alive": 62,
+     "alive_pct": 6.2
     }
    },
    "age_days": 1,
    "sample": 1000,
    "listed": 1000,
-   "alive": 57,
-   "alive_pct": 5.7
+   "alive": 62,
+   "alive_pct": 6.2
   },
   {
-   "file": "2026-12-18-pumpswap.json",
+   "file": "2026-12-19-pumpswap.json",
    "dex": "pumpswap",
-   "created_day": "2026-12-18",
+   "created_day": "2026-12-19",
    "by_age": {
     "1": {
      "age_days": 1,
      "sample": 1000,
      "listed": 1000,
-     "alive": 92,
-     "alive_pct": 9.2
+     "alive": 69,
+     "alive_pct": 6.9
     }
    },
    "age_days": 1,
    "sample": 1000,
    "listed": 1000,
-   "alive": 92,
-   "alive_pct": 9.2
+   "alive": 69,
+   "alive_pct": 6.9
   },
   {
-   "file": "2026-12-18-raydium-launchlab.json",
+   "file": "2026-12-19-raydium-launchlab.json",
    "dex": "raydium-launchlab",
-   "created_day": "2026-12-18",
+   "created_day": "2026-12-19",
    "by_age": {
     "1": {
      "age_days": 1,
-     "sample": 679,
-     "listed": 679,
-     "alive": 49,
-     "alive_pct": 7.2
+     "sample": 732,
+     "listed": 732,
+     "alive": 44,
+     "alive_pct": 6.0
     }
    },
    "age_days": 1,
-   "sample": 679,
-   "listed": 679,
-   "alive": 49,
-   "alive_pct": 7.2
+   "sample": 732,
+   "listed": 732,
+   "alive": 44,
+   "alive_pct": 6.0
   }
  ],
- "read_at": "2026-12-19T12:27:59Z",
+ "read_at": "2026-12-20T12:34:10Z",
  "source": "CoinGecko API, /onchain/pools/megafilter",
  "network": "solana",
  "alive_rule": {
@@ -2030,8 +2386,8 @@
   "h24_volume_usd_min": 1
  },
  "cohort_window_hours": 24,
- "calls": 5064,
- "seconds": 1431.5,
+ "calls": 4836,
+ "seconds": 1230.7,
  "launchpads": [
   {
    "dex": "pump-fun",
@@ -2042,9 +2398,9 @@
       24,
       48
      ],
-     "pools": 54385,
-     "alive": 2950,
-     "alive_pct": 5.4
+     "pools": 47668,
+     "alive": 2546,
+     "alive_pct": 5.3
     },
     {
      "days": 7,
@@ -2052,9 +2408,9 @@
       168,
       192
      ],
-     "pools": 5224,
-     "alive": 173,
-     "alive_pct": 3.3
+     "pools": 5417,
+     "alive": 184,
+     "alive_pct": 3.4
     },
     {
      "days": 30,
@@ -2062,8 +2418,8 @@
       720,
       744
      ],
-     "pools": 228,
-     "alive": 38,
+     "pools": 311,
+     "alive": 52,
      "alive_pct": 16.7
     }
    ],
@@ -2071,11 +2427,11 @@
     "checked": 5,
     "exist": 5,
     "addresses": {
-     "FhhxYVawF6AxVfxPNjsBhwBUtCtg3MMuMyJY8qToWGn8": true,
-     "4GqwSymifG9iPQnACvjSJMXiQJnStqwm5mhua3EZ7bN9": true,
-     "47MyVNihmRVQCv8VSQFGgF8shrRahbYqob4ZkDFDj7o4": true,
-     "EjE9i2wBVC3TnH5dD8hb4qVrh9zSDCbZUhNQpjhk5JTJ": true,
-     "92hjbCVGSFMH6hETq9g4mkP4iMqtzvJBDb6LhPvjyt9d": true
+     "C63ziwtrPHiZUTrZENMfTrBSfHLTpwhn7QjeFZrNmeNW": true,
+     "5Qcy7ARHeKNCyZqh6j38XjSiuhXXjFjhcT8DQSFf7B7W": true,
+     "HRXH9T9xV6W4TCLtrMTMnbUYMdyCwHER28vxMcT4ACgd": true,
+     "FxD3HpvgiYHZpqbX1MNzS1YbJXQehSkmH4nidJPLaohx": true,
+     "DyTDVF6DBDjAcAh2QriXWBvjjdcgmExFLb9gGp5oLn8p": true
     }
    }
   },
@@ -2088,9 +2444,9 @@
       24,
       48
      ],
-     "pools": 3659,
-     "alive": 335,
-     "alive_pct": 9.2
+     "pools": 3785,
+     "alive": 274,
+     "alive_pct": 7.2
     },
     {
      "days": 7,
@@ -2098,9 +2454,9 @@
       168,
       192
      ],
-     "pools": 1043,
-     "alive": 124,
-     "alive_pct": 11.9
+     "pools": 1046,
+     "alive": 102,
+     "alive_pct": 9.8
     },
     {
      "days": 30,
@@ -2108,20 +2464,20 @@
       720,
       744
      ],
-     "pools": 139,
-     "alive": 31,
-     "alive_pct": 22.3
+     "pools": 117,
+     "alive": 41,
+     "alive_pct": 35.0
     }
    ],
    "onchain_sample": {
     "checked": 5,
     "exist": 5,
     "addresses": {
-     "7aWwjrhr9B6Ze8intqtjgrjAG4TvUyKHqwK44BooAnUA": true,
-     "2qZDgxBikwo7j4kau51KqizWDfZjLVqvpyp5ng8uUpqV": true,
-     "3yorazWf6ubuWfJVEtroPCKtSMD9JqmW8hMgK8Dtj2pH": true,
-     "6MryfdCUzoJCaPLHzornAAVRxEso3UUSSz62sVr4vkgm": true,
-     "8C4XcBcumQriCsLTbgdriVQUmpbixYYLH7ERQ6v6qZjM": true
+     "6BRHQYFVMCFKYjD3RqkcBY9DAjRaLnH7DFEUm9Box8YE": true,
+     "6sBD52GYPCrvM9ELF7jUAqW63vX5g6XRkRbTDLtb4w5w": true,
+     "GajhQoscWANZsa6SUk2QmumRYTrBGU53pahawRhbU52a": true,
+     "BLJNBh3SJJXy9RSoEFUAPUrMTVi8wufXVZnzrqZ47fVb": true,
+     "J23wiR2AGZy8yUa83z19374QfqGptAp8gneyzqMJqGod": true
     }
    }
   },
@@ -2134,9 +2490,9 @@
       24,
       48
      ],
-     "pools": 679,
-     "alive": 49,
-     "alive_pct": 7.2
+     "pools": 732,
+     "alive": 44,
+     "alive_pct": 6.0
     },
     {
      "days": 7,
@@ -2144,55 +2500,9 @@
       168,
       192
      ],
-     "pools": 63,
+     "pools": 56,
      "alive": 3,
-     "alive_pct": 4.8
-    },
-    {
-     "days": 30,
-     "created_hours_ago": [
-      720,
-      744
-     ],
-     "pools": 4,
-     "alive": 1,
-     "alive_pct": 25.0
-    }
-   ],
-   "onchain_sample": {
-    "checked": 5,
-    "exist": 5,
-    "addresses": {
-     "FxPvv6m9xD1aeW8dsYF136FhDejLRGXauerQPkU3XXs3": true,
-     "2iQo6vgSmfDVPi4NoETaE7oASkY3nwnWiVgZerffg1fM": true,
-     "HVNkXTwM6wBwhJZvWbKR8DQYBY5BtyTvA1BXXXZBNkot": true,
-     "7wpb3YhpCZHhmLuTNbTMyPCQCQ1itYMSuzz9nY5ZVDtt": true,
-     "9VPaFA6iaK5C8ostQYcSGTbADeskBdnmWvEX95ew1Y3r": true
-    }
-   }
-  },
-  {
-   "dex": "meteora-dbc",
-   "cohorts": [
-    {
-     "days": 1,
-     "created_hours_ago": [
-      24,
-      48
-     ],
-     "pools": 2238,
-     "alive": 37,
-     "alive_pct": 1.7
-    },
-    {
-     "days": 7,
-     "created_hours_ago": [
-      168,
-      192
-     ],
-     "pools": 79,
-     "alive": 8,
-     "alive_pct": 10.1
+     "alive_pct": 5.4
     },
     {
      "days": 30,
@@ -2209,11 +2519,57 @@
     "checked": 5,
     "exist": 5,
     "addresses": {
-     "8MwiFvandnQf3Pb48oqPhjKP9YTtKdLgDoaQ2HvHTeXH": true,
-     "9522MzfgwBs25eNKUUkXuyDNfkujQRyfazXNRKH7sH6C": true,
-     "9zAqG5BhmrQXWDaeroyZ4DhmNVziuPP2Jmh79GknUmbM": true,
-     "75aV4GnkaZiPGQNdRXcqepj4R5iEz4ggG9XEn5us6gw3": true,
-     "BRKAN7s53k7wDcrNXAeMV2h4KazewcHirroUPXx41Gng": true
+     "HE3HpdmcbMPR8gB7xW3z26YWRRnFZhF6MR5o8oGquDA": true,
+     "F2AhRCFWL2EeCANrFY72X7jC7naxgup2ctRW7kLErrH5": true,
+     "GDkCqiDvHHyK5jPUwpJ9We7JtR4VbpfmiVMZnWWVkhmn": true,
+     "4ZCwMLPiMDV11oddK6F2wwzqPTR4m1vitR2k9NL37vtp": true,
+     "BYqK5Yi936rbETtMcdptzzzNnVjSfuninMS16N7w3c5M": true
+    }
+   }
+  },
+  {
+   "dex": "meteora-dbc",
+   "cohorts": [
+    {
+     "days": 1,
+     "created_hours_ago": [
+      24,
+      48
+     ],
+     "pools": 2199,
+     "alive": 36,
+     "alive_pct": 1.6
+    },
+    {
+     "days": 7,
+     "created_hours_ago": [
+      168,
+      192
+     ],
+     "pools": 77,
+     "alive": 2,
+     "alive_pct": 2.6
+    },
+    {
+     "days": 30,
+     "created_hours_ago": [
+      720,
+      744
+     ],
+     "pools": 5,
+     "alive": 3,
+     "alive_pct": 60.0
+    }
+   ],
+   "onchain_sample": {
+    "checked": 5,
+    "exist": 5,
+    "addresses": {
+     "EBsp8CZ1miBJGVjcckYogydeUuka9NoQfetmegaogWUD": true,
+     "7iVq87HXfNQZk1ZjDzGCW8LdgahsZxLWG848X6GWB9zt": true,
+     "A9iSCCT8kx6aiw87n7ggvZ9GXanbjjghhJof12cqeSyY": true,
+     "9frtm2gsX8JzDhXzth43CGPUunyHBfPtvtD8WrFRJ6g8": true,
+     "9GafiuzKKgrtnRhhtb1wmJyRr5iRRd4SR7CZ5cB2wVab": true
     }
    }
   }
