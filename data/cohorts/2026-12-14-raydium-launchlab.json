@@ -774,6 +774,13 @@
    "listed": 723,
    "alive": 4,
    "alive_pct": 0.6
+  },
+  "2026-12-21": {
+   "age_days": 7,
+   "sample": 723,
+   "listed": 723,
+   "alive": 5,
+   "alive_pct": 0.7
   }
  }
 }
