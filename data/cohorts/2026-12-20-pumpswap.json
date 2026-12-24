@@ -1030,6 +1030,13 @@
    "listed": 1000,
    "alive": 54,
    "alive_pct": 5.4
+  },
+  "2026-12-24": {
+   "age_days": 4,
+   "sample": 1000,
+   "listed": 1000,
+   "alive": 48,
+   "alive_pct": 4.8
   }
  }
 }

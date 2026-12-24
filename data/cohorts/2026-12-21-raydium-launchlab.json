@@ -662,6 +662,13 @@
    "listed": 639,
    "alive": 26,
    "alive_pct": 4.1
+  },
+  "2026-12-24": {
+   "age_days": 3,
+   "sample": 639,
+   "listed": 639,
+   "alive": 15,
+   "alive_pct": 2.3
   }
  }
 }
